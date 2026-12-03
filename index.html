@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoria FBSC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('fbsc-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* VOICE everyday study site: clear, calm, encouraging, made for first-year students
+   IDEA a microscope bench: an illuminated field of view, labelled specimens, slides to work through
+   PICTURE a microscope field with a cell, diplococci, bacilli, a virus and a spirochete, gently drifting
+   COLOUR white or black ground; bondi blue #009FB7 leads, orange yellow #FED766 marks actions, dim gray #696773 supports, raisin black #272727 ink
+   TYPE Lexend for titles and buttons + Source Sans 3 for reading
+   LAYOUT blue hero band with title beside a cropped field; phone stacks title, field, buttons; quiz = navigator column + question card */
+:root{--bg:#ffffff;--sf:#EFF1F3;--sf2:#E3E6EA;--ink:#272727;--mut:#5d5b67;--line:#D5D9DE;--blue:#009FB7;--bink:#00788A;--yel:#FED766;--hero:#009FB7;--hink:#1d1d1d;--ok:#16884B;--okbg:#E1F5E8;--err:#C93535;--errbg:#FCE6E6;--sel:#009FB7;--selbg:#E0F4F7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111111;--sf:#1D1D1F;--sf2:#272727;--ink:#EFF1F3;--mut:#AAA8B4;--line:#36363B;--bink:#45C8DB;--hero:#073B43;--hink:#EFF1F3;--ok:#3FCB80;--okbg:#10301E;--err:#FF6E6E;--errbg:#3A1515;--selbg:#0B3138;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111111;--sf:#1D1D1F;--sf2:#272727;--ink:#EFF1F3;--mut:#AAA8B4;--line:#36363B;--bink:#45C8DB;--hero:#073B43;--hink:#EFF1F3;--ok:#3FCB80;--okbg:#10301E;--err:#FF6E6E;--errbg:#3A1515;--selbg:#0B3138;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.tab,.nb,.chip,.brand,.nav a,.big{font-family:Lexend,system-ui,sans-serif}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance;font-weight:600}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--bink)}
+i{font-style:italic}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sfb{background:var(--sf)}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand svg{width:34px;height:34px;flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;min-height:42px;display:flex;align-items:center}
+.nav a:hover{background:var(--sf)}
+.nav a.on{background:var(--ink);color:var(--bg)}
+.tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--sf);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tg svg{width:20px;height:20px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;line-height:1.2}
+.btn.p{background:var(--yel);color:#1d1d1d;border-color:var(--yel)}
+.btn.p:hover{filter:brightness(.95)}
+.btn.s{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.s:hover{background:var(--sf)}
+.btn.b{background:var(--blue);color:#111;border-color:var(--blue)}
+.btn.sm{min-height:42px;padding:8px 14px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* hero */
+.hero{background:var(--hero);color:var(--hink);overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:clamp(18px,2vw,20px);max-width:36em}
+.hero .btn.s{color:var(--hink);border-color:var(--hink)}
+.hero .btn.s:hover{background:color-mix(in srgb,var(--hink) 12%,transparent)}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:28px;flex-wrap:wrap}
+.facts li{font-size:15px;line-height:1.2}
+.facts b{display:block;font-family:Lexend,sans-serif;font-size:34px;font-weight:600;margin-bottom:2px}
+.pic{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:end;margin-block:-8px}
+.pic svg{width:100%;height:100%;display:block}
+.mtxt{font:600 15px Lexend,sans-serif;fill:#272727;paint-order:stroke;stroke:#ffffff;stroke-width:5px;stroke-linejoin:round}
+.dr1,.dr2,.dr3{animation:drift 9s ease-in-out infinite alternate}
+.dr2{animation-duration:11s;animation-delay:-3s}
+.dr3{animation-duration:13s;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(5px,-6px)}}
+@media (prefers-reduced-motion:reduce){.dr1,.dr2,.dr3,.glow{animation:none}}
+/* home sections */
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.why{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.why b{display:block;font-family:Lexend,sans-serif;font-weight:600;font-size:17px;margin-bottom:2px}
+.why li{border-top:2px solid var(--ink);padding-top:10px;font-size:16px}
+.triad{margin:0}
+.triad svg{width:100%;height:auto;display:block}
+.triad figcaption{font-size:15px;color:var(--mut);margin-top:8px}
+.ttx{font:600 16px Lexend,sans-serif}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.dhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dsig{font:700 30px/1 Lexend,sans-serif;letter-spacing:-.02em}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pbox{background:var(--sf);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+.pbox b{display:block;font-family:Lexend,sans-serif;font-size:15px;margin-bottom:3px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.step{padding:18px 0 0;border-top:2px solid var(--blue)}
+.step svg{width:40px;height:40px;margin-bottom:8px}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--sf2);color:var(--ink);white-space:nowrap;line-height:1.3}
+.chip.y{background:var(--yel);color:#1d1d1d}
+.chip.bl{background:var(--blue);color:#111}
+.chip.g{background:transparent;border:1px dashed var(--mut);color:var(--mut)}
+/* discipline page */
+.dtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.crumb{font-size:15px;margin-bottom:10px;color:var(--mut)}
+.crumb a{color:var(--mut)}
+.bar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:8px;scrollbar-width:thin}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+.tab svg{width:20px;height:20px}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#111}
+.filt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:18px;font-size:15px}
+.filt .tab{min-height:40px;padding:6px 14px}
+.filt .tab.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tcard{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.tcard .ic{width:42px;height:42px;border-radius:12px;background:var(--sf);display:grid;place-items:center;flex:none}
+.tcard .ic svg{width:26px;height:26px}
+.thd{display:flex;gap:12px;align-items:flex-start}
+.tcard p{font-size:15.5px;color:var(--mut);margin:0}
+.tcard .row:last-child{margin-top:auto}
+.lk{font:600 15px Lexend,sans-serif;text-decoration:none;color:var(--bink);display:inline-flex;align-items:center;min-height:40px}
+.lk:hover{text-decoration:underline}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:32px;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.empty svg{width:72px;height:72px}
+/* lists page */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.lcard{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.lnum{font:700 44px/1 Lexend,sans-serif;color:var(--blue);letter-spacing:-.03em}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.mcard{border-radius:16px;padding:20px;background:var(--bg);border:1px solid var(--line)}
+.mcard h3{display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+/* quiz */
+.qwrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.navg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.nb{height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer;position:relative}
+.nb.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.nb.sel{background:var(--selbg);border-color:var(--blue)}
+.nb.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.nb.err{background:var(--err);border-color:var(--err);color:#fff}
+.nb.blank{background:transparent;border-style:dashed}
+.prog{height:8px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .dot{width:12px;height:12px;border-radius:4px}
+.qcard{border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tlink{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--yel);color:#1d1d1d;text-decoration:none;font:600 14px Lexend,sans-serif;min-height:40px}
+.tlink:hover{filter:brightness(.95)}
+.tlink svg{width:16px;height:16px}
+.qn{font:600 15px Lexend,sans-serif;color:var(--mut)}
+.qtext{font-size:clamp(18px,2vw,20px);line-height:1.5;margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr) 26px;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:17px;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt[disabled]{cursor:default}
+.opt .lt{width:40px;height:40px;border-radius:10px;background:var(--sf);display:grid;place-items:center;font:600 16px Lexend,sans-serif}
+.opt .mk svg{width:24px;height:24px;display:block}
+.opt.sel{border-color:var(--blue);background:var(--selbg)}
+.opt.sel .lt{background:var(--blue);color:#111}
+.opt.ok{border-color:var(--ok);background:var(--okbg);box-shadow:0 0 0 1px var(--ok),0 0 22px color-mix(in srgb,var(--ok) 45%,transparent)}
+.opt.ok .lt{background:var(--ok);color:#fff}
+.opt.err{border-color:var(--err);background:var(--errbg);box-shadow:0 0 0 1px var(--err),0 0 22px color-mix(in srgb,var(--err) 40%,transparent)}
+.opt.err .lt{background:var(--err);color:#fff}
+.opt.right{border-color:var(--ok);border-style:dashed}
+.opt.right .lt{background:var(--okbg);color:var(--ok)}
+.glow{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.985)}60%{transform:scale(1.01)}100%{transform:scale(1)}}
+.fb{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.verd{font:600 17px Lexend,sans-serif;display:inline-flex;align-items:center;gap:8px}
+.verd.ok{color:var(--ok)}
+.verd.err{color:var(--err)}
+.verd svg{width:22px;height:22px}
+.just{margin-top:14px;border-left:4px solid var(--ok);background:var(--sf);border-radius:0 12px 12px 0;padding:14px 16px;font-size:16.5px}
+.just b{font-family:Lexend,sans-serif}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.res{border-radius:20px;padding:22px;background:var(--hero);color:var(--hink);margin-bottom:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.res .big{font-size:clamp(44px,7vw,64px);font-weight:600;line-height:1;letter-spacing:-.03em}
+.res .btn.s{color:var(--hink);border-color:var(--hink)}
+.warn{margin-top:14px;padding:14px;border-radius:12px;background:var(--sf);border:1px solid var(--line)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.pickb{text-align:left;border:2px solid var(--line);border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:10px}
+.pickb:hover{border-color:var(--blue)}
+.pickb h3{font-size:22px}
+.demo{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.demo span{display:block;height:34px;border-radius:10px;border:2px solid var(--line)}
+.demo .o{border-color:var(--ok);background:var(--okbg)}
+.demo .e{border-color:var(--err);background:var(--errbg)}
+.demo .s{border-color:var(--blue);background:var(--selbg)}
+/* resumo */
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,4vw,48px);align-items:start}
+.rbody section{padding:20px 0;border-top:1px solid var(--line)}
+.rbody section:first-child{border-top:0;padding-top:0}
+.rbody h2{font-size:24px}
+.rbody ul{padding-left:20px;margin:0 0 10px}
+.rbody li{margin-bottom:6px}
+.intro{font-size:clamp(18px,2vw,20px);max-width:40em}
+.scroll{overflow-x:auto;margin:4px 0 12px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--sf);font:600 14px Lexend,sans-serif}
+tr:last-child td{border-bottom:0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}
+.chain span{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font:500 15px Lexend,sans-serif}
+.chain span+span::before{content:"→";margin-right:10px;color:var(--bink);font-weight:700}
+.chain span+span{display:inline-flex;align-items:center}
+.aside{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.aside .panel h3{font-size:17px}
+.qlinks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.qlinks a{display:block;padding:8px 10px;border-radius:10px;background:var(--sf);text-decoration:none;color:var(--ink);font-size:15px;line-height:1.35}
+.qlinks a:hover{background:var(--sf2)}
+.qlinks b{font-family:Lexend,sans-serif;font-size:13px;color:var(--bink);display:block}
+.po{padding-left:20px;margin:0;font-size:15.5px}
+.po li{margin-bottom:6px}
+.wip{border:2px dashed var(--line);border-radius:16px;padding:22px}
+.lock{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;min-height:42px;color:var(--mut);font:500 15px Lexend,sans-serif;cursor:default;user-select:none;border-radius:999px}
+.lock svg{width:14px;height:14px;flex:none}
+.lockd{opacity:.8;cursor:default}
+.lockd .dsig{display:inline-flex;align-items:center;gap:10px;color:var(--mut)}
+.lockd .dsig svg{width:24px;height:24px}
+.lockrow{display:inline-flex;align-items:center;gap:10px;padding:16px 20px;border:2px dashed var(--line);border-radius:16px;color:var(--mut);font:500 17px Lexend,sans-serif;cursor:default}
+.lockrow svg{width:18px;height:18px}
+#bub{position:fixed;z-index:50;left:0;top:0;background:var(--ink);color:var(--bg);font:600 14px Lexend,sans-serif;padding:8px 12px;border-radius:10px;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s;white-space:nowrap}
+#bub.on{opacity:1;transform:none}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--mut)}
+.cred{flex:1 1 100%;color:var(--ink);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.cred p{margin:0 0 4px}
+.cred b{font-family:Lexend,sans-serif;font-weight:600}
+@media (max-width:900px){
+.qwrap,.rgrid{grid-template-columns:minmax(0,1fr)}
+.side,.aside{position:static}
+.navg{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.nb{height:42px;font-size:15px}
+}
+@media (max-width:760px){
+.hgrid,.two,.dtop{grid-template-columns:minmax(0,1fr)}
+.pic{justify-self:center;max-width:340px;margin-block:0}
+.dgrid,.mgrid,.pick,.steps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+.top{position:static}
+.why{grid-template-columns:minmax(0,1fr)}
+.navg{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav a{padding:8px 11px;font-size:14px}
+.brand span{font-size:15px}
+.empty{grid-template-columns:minmax(0,1fr)}
+.res{grid-template-columns:minmax(0,1fr)}
+.opt{grid-template-columns:34px minmax(0,1fr) 22px;padding:10px;font-size:16px}
+.opt .lt{width:34px;height:34px}
+table{font-size:14px}
+th,td{padding:8px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<a class="brand" href="#inicio" aria-label="Início da monitoria FBSC"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#272727"/><circle cx="20" cy="20" r="14" fill="#EFF1F3"/><ellipse cx="17" cy="18" rx="8" ry="6.5" fill="#FED766" stroke="#272727" stroke-width="1.5"/><circle cx="18" cy="18" r="2.6" fill="#696773"/><circle cx="27" cy="25" r="2.6" fill="#009FB7"/><circle cx="24" cy="28" r="2.6" fill="#009FB7"/></svg><span>Monitoria FBSC</span></a>
+<nav class="nav" aria-label="Principal"><a href="#inicio" data-n="inicio">Início</a><a href="#fbsc1" data-n="fbsc1">FBSC I</a><span class="lock" data-lock tabindex="0" aria-disabled="true" title="FBSC II: em construção">FBSC II <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><a href="#listas" data-n="listas">Listas</a></nav>
+<button class="tg" id="tema" type="button" aria-label="Alternar modo claro e escuro"></button>
+</div></header>
+<div id="bub" role="status" aria-live="polite"></div>
+<main id="app"><p class="band">Carregando…</p></main>
+<footer class="band"><div class="wrap">
+<div class="cred"><p><b>Monitores e desenvolvedores do site:</b> Ana Clara Alexandre de Moura Oliveira e Caio Manoel Rufino de Oliveira</p><p><b>Orientadora:</b> Profª Drª Flávia Bezerra de Souza Melo</p></div>
+<p>Material de apoio da monitoria de Fundamentos Biológicos em Saúde Coletiva I e II · Bacharelado em Saúde Coletiva · Universidade de Pernambuco.</p>
+<p>As sínteses não substituem as aulas nem a bibliografia indicada pela disciplina. Protótipo em construção.</p>
+</div></footer>
+<script>
+{
+const app=document.getElementById('app');
+const root=document.documentElement;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const tb=(h,r)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const chain=a=>'<p class="chain">'+a.map(x=>'<span>'+x+'</span>').join('')+'</p>';
+const LET='ABCD';
+
+/* ---------- ícones ---------- */
+const IC={
+bases:'<svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="10" fill="#FED766" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="15" r="4.5" fill="#696773"/></svg>',
+virus:'<svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M6.8 25.2l3.5-3.5M21.7 10.3l3.5-3.5"/></g><circle cx="16" cy="16" r="7.5" fill="#009FB7" stroke="currentColor" stroke-width="2"/></svg>',
+bact:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="11" width="24" height="10" rx="5" fill="#696773" stroke="currentColor" stroke-width="2" transform="rotate(-25 16 16)"/></svg>',
+ist:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="#009FB7" stroke="currentColor" stroke-width="2"/></svg>',
+para:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20c4-8 8 4 12-4s8 4 12-4" fill="none" stroke="#696773" stroke-width="5" stroke-linecap="round"/><path d="M4 20c4-8 8 4 12-4s8 4 12-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+amb:'<svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19" rx="3" ry="8" fill="#696773" stroke="currentColor" stroke-width="1.5"/><ellipse cx="9" cy="12" rx="7" ry="3.5" fill="#FED766" stroke="currentColor" stroke-width="1.5" transform="rotate(25 9 12)"/><ellipse cx="23" cy="12" rx="7" ry="3.5" fill="#FED766" stroke="currentColor" stroke-width="1.5" transform="rotate(-25 23 12)"/></svg>',
+ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+err:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--err)"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+lock:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+arr:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>',
+sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>'
+};
+
+IC.vet=IC.amb;
+/* ---------- disciplinas, áreas e assuntos ---------- */
+const DISC={
+fbsc1:{sig:'FBSC I',nome:'Fundamentos Biológicos em Saúde Coletiva I',per:'1º período',txt:'Da célula ao coletivo: organização dos seres vivos, agente infeccioso e resposta do hospedeiro, formas de transmissão e os principais agravos causados por vírus, bactérias e parasitas, com olhar para a vigilância em saúde.',provas:['Organização dos seres vivos, agente, hospedeiro e transmissão, meningites, pneumopatias e micobactérias','Doenças de transmissão fecal-oral, IST e hemoderivados, parasitoses, vetores e vigilância entomológica'],ativo:true},
+fbsc2:{sig:'FBSC II',nome:'Fundamentos Biológicos em Saúde Coletiva II',per:'2º período',txt:'Disciplina do 2º período. Conteúdo em construção.',provas:['Em construção','Em construção'],ativo:false}
+};
+const AREAS=[['bases','Bases biológicas'],['bact','Bactérias'],['ist','IST e hemoderivados'],['para','Parasitas'],['vet','Vetores']];
+const AN=Object.fromEntries(AREAS);
+const TOPICS=[
+{id:'organizacao',a:'bases',p:1,t:'Organização dos seres vivos',d:'Da célula ao indivíduo: níveis de organização, membrana plasmática, transportes e órgãos linfoides.',st:'pronto'},
+{id:'agente-hospedeiro',a:'bases',p:1,t:'Agente infeccioso, hospedeiro e transmissão',d:'Tríade ecológica, patogenicidade e virulência, defesas do organismo e vias de transmissão.',st:'pronto'},
+{id:'bacterias-respiratorias',a:'bact',p:1,t:'Meningites e pneumopatias bacterianas',d:'Meningites, pneumonias, coqueluche e difteria: agentes, clínica, diagnóstico, vacinas e vigilância.',st:'pronto'},
+{id:'micobacterias',a:'bact',p:1,t:'Micobactérias: tuberculose e hanseníase',d:'Transmissão, infecção latente, quadro clínico e tratamento no SUS.',st:'pronto'},
+{id:'fecal-oral',a:'bact',p:2,t:'Bactérias de transmissão fecal-oral',d:'E. coli, Shigella e Salmonella; doença diarreica aguda e coliformes.',st:'pronto'},
+{id:'ist',a:'ist',p:2,t:'IST e hemoderivados',d:'Sífilis, HIV/aids e HPV; hepatites B e C e HTLV.',st:'pronto'},
+{id:'parasitoses',a:'para',p:2,t:'Parasitoses',d:'Esquistossomose, leishmaniose, doença de Chagas e toxoplasmose.',st:'pronto'},
+{id:'vetores',a:'vet',p:2,t:'Vetores e vigilância entomológica',d:'Ecologia da saúde, Aedes aegypti e arboviroses, febre amarela e vetores da malária, das leishmanioses e da doença de Chagas.',st:'parcial'}
+];
+const TOP=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const STL={pronto:['Síntese disponível','bl'],parcial:['Síntese inicial','y'],construcao:['Em construção','g']};
+
+/* ---------- sínteses ---------- */
+const RES={
+'organizacao':{i:'O corpo humano é organizado em níveis de complexidade crescente, e a célula é a menor unidade estrutural e funcional da vida.',s:[
+['Níveis de organização',chain(['Célula','Tecido','Órgão','Sistema','Organismo'])+'<p>Células semelhantes formam tecidos; tecidos diferentes formam órgãos; órgãos que trabalham juntos formam sistemas; o conjunto dos sistemas forma o organismo.</p>'],
+['Membrana plasmática',ul(['Bicamada de fosfolipídios com proteínas inseridas (modelo do mosaico fluido).','Permeabilidade seletiva: controla o que entra e o que sai da célula.','<b>Glicocálix</b>: camada de glicoproteínas e glicolipídios na face externa, que participa da proteção, da adesão entre células e do reconhecimento celular.'])],
+['Transportes pela membrana',tb(['Tipo','Energia','Como ocorre','Exemplos'],[['Passivo','Sem gasto de ATP','A favor do gradiente de concentração','Difusão simples, difusão facilitada, osmose'],['Ativo','Com gasto de ATP','Contra o gradiente, por proteínas transportadoras','Bomba de sódio e potássio'],['Em bloco','Com gasto de ATP','Por vesículas','Endocitose (entrada) e exocitose (saída)']])],
+['Osmose e bomba de sódio e potássio',ul(['<b>Osmose</b>: a água atravessa a membrana em direção ao meio com <b>maior</b> concentração de solutos (do hipotônico para o hipertônico).','<b>Bomba Na⁺/K⁺</b>: leva 3 íons de sódio para fora e 2 de potássio para dentro, com gasto de ATP, mantendo os gradientes que sustentam o impulso nervoso e o volume da célula.'])],
+['Órgãos linfoides',tb(['Classificação','Órgãos','Função'],[['Primários','Medula óssea e timo','Produção e maturação dos linfócitos'],['Secundários','Linfonodos, baço e tecidos linfoides das mucosas','Encontro com os antígenos e ativação da resposta imune']])]
+]},
+'agente-hospedeiro':{i:'A doença infecciosa resulta da interação entre um agente, um hospedeiro suscetível e um ambiente que favorece o encontro dos dois. Saber por onde o agente passa de um hospedeiro a outro é o que permite escolher a medida de prevenção certa.',s:[
+['Tríade ecológica','<p>Modelo clássico da epidemiologia formado por <b>agente</b>, <b>hospedeiro</b> e <b>ambiente</b>. O adoecimento aparece quando o equilíbrio entre os três se rompe: por exemplo, água contaminada (ambiente) leva uma enterobactéria (agente) a uma criança desnutrida (hospedeiro).</p>'],
+['Propriedades do agente',tb(['Conceito','Definição'],[['Infectividade','Capacidade de penetrar e se multiplicar no hospedeiro'],['Patogenicidade','Capacidade de provocar doença nos infectados'],['Virulência','Grau de gravidade da doença causada: formas graves, sequelas, óbitos']])],
+['Resposta do hospedeiro',ul(['<b>Barreiras</b>: pele, mucosas, secreções e microbiota.','<b>Imunidade inata</b>: resposta rápida e inespecífica, com inflamação e fagocitose.','<b>Imunidade adaptativa</b>: linfócitos B (anticorpos) e T, específica e com memória.','<b>Imunização</b>: a vacina induz imunidade ativa; anticorpos que passam da mãe para o feto (como após a dTpa na gestação) dão imunidade passiva.'])],
+['O que influencia a ocorrência de doença',ul(['Carga parasitária ou dose infectante.','Resistência do hospedeiro: idade, estado nutricional, imunidade.','Condições socioeconômicas: moradia, renda, acesso a serviços.','Fatores ambientais: saneamento, clima, presença de vetores.'])+'<p>Nenhum fator isolado explica o adoecimento. Em questões de prova, alternativas com "apenas", "somente" ou "exclusivamente" costumam estar erradas.</p>'],
+['Vias de transmissão e exemplos da disciplina',tb(['Via','Como acontece','Exemplos','Medidas de controle'],[
+['Respiratória','Gotículas ou aerossóis eliminados ao tossir, falar ou espirrar','Influenza, coronavírus, meningites, coqueluche, difteria, tuberculose, hanseníase','Vacinação, ventilação dos ambientes, etiqueta respiratória, tratamento precoce'],
+['Fecal-oral','Ingestão de água ou alimentos contaminados por fezes','Rotavírus, <i>E. coli</i>, <i>Shigella</i>, <i>Salmonella</i>, toxoplasmose (oocistos)','Saneamento, água tratada, higiene das mãos e dos alimentos'],
+['Vetorial','Picada ou fezes de artrópodes infectados','Dengue, zika, chikungunya, febre amarela, malária, leishmaniose, doença de Chagas','Controle de vetores e vigilância entomológica'],
+['Sexual','Relações sexuais sem proteção','Sífilis, HIV, HPV, hepatite B','Preservativo, PrEP, vacinação (HPV e hepatite B), testagem'],
+['Sanguínea','Sangue e hemoderivados contaminados, agulhas e perfurocortantes','Hepatites B e C, HIV, HTLV, doença de Chagas','Triagem do sangue, material descartável, biossegurança'],
+['Vertical','Da gestante para o bebê: placenta, parto ou amamentação','Sífilis congênita, HIV, hepatite B, toxoplasmose, estreptococo do grupo B','Pré-natal com testagem e tratamento da gestante'],
+['Pela pele, em água ou solo','Penetração ativa de larvas','Esquistossomose','Saneamento e evitar contato com águas contaminadas']])]
+]},
+'bacterias-respiratorias':{i:'Bactérias de transmissão respiratória que causam meningites e pneumopatias, incluindo coqueluche e difteria. As meningites bacterianas hoje superam as virais em número de casos no Brasil e têm letalidade muito maior.',s:[
+['Meningites: epidemiologia e transmissão',ul(['Letalidade em torno de 20%, mais de 7 vezes a das meningites virais (cerca de 3%).','Maior incidência em menores de 1 ano.','Transmissão respiratória, por gotículas e secreções da nasofaringe de doentes ou portadores.'])],
+['Meningites: principais agentes',tb(['Agente','Destaques','Prevenção'],[['<i>Neisseria meningitidis</i> (meningococo)','Sorogrupos B e C predominam; cápsula e LOS; causa surtos e meningococcemia de evolução rápida','MenC, MenACWY e quimioprofilaxia de contatos'],['<i>Streptococcus pneumoniae</i> (pneumococo)','Cápsula com mais de 90 sorotipos e pneumolisina; formas graves e sequelas','Pneumocócica 10-valente'],['<i>Haemophilus influenzae</i> tipo b','Cápsula de PRP; casos caíram muito após a vacina conjugada','Pentavalente e quimioprofilaxia de contatos'],['<i>Streptococcus agalactiae</i> (GBS)','Recém-nascidos; transmissão vertical no parto','Rastreio de GBS na gestante'],['<i>Listeria monocytogenes</i>','Alimentos: queijos macios, leite não pasteurizado, embutidos','Cuidado com alimentos de risco']])],
+['Meningites: quadro clínico',ul(['Tríade clássica: febre, cefaleia e rigidez de nuca; também vômitos em jato e alteração do nível de consciência.','Sinais de irritação meníngea: Kernig e Brudzinski.','Lactentes abaixo de 9 meses: irritabilidade, choro persistente, recusa alimentar, fontanela abaulada e convulsões, mesmo sem rigidez de nuca.','Meningococcemia: petéquias e púrpuras, podendo evoluir para púrpura fulminante e síndrome de Waterhouse-Friderichsen.'])],
+['Meningites: diagnóstico','<p>Líquor (LCR) turvo, com proteína alta, glicose baixa e predomínio de neutrófilos, além de bacterioscopia pelo Gram e cultura.</p>'],
+['Meningites: tratamento e controle',ul(['Antibiótico empírico: ceftriaxona ou cefotaxima. Dexametasona como adjuvante, sobretudo na pneumocócica, para reduzir sequelas.','Quimioprofilaxia dos contatos próximos (meningococo e Hib): rifampicina, ciprofloxacino ou ceftriaxona.','Precaução para gotículas até 24 horas de antibiótico eficaz.'])],
+['Meningites: vigilância','<p>A suspeita de doença meningocócica é de <b>notificação imediata</b> (até 24 horas), com ficha de investigação e registro no SINAN.</p>'],
+['Pneumonias: classificação',tb(['Tipo','Definição'],[['PAC','Adquirida na comunidade, ou que se manifesta nas primeiras 48 horas de internação'],['PAH','Adquirida no hospital, após 48 horas de internação'],['PAV','Associada à ventilação mecânica, após intubação']])],
+['Pneumonias: principais agentes',tb(['Agente','Perfil','Achado característico'],[['<i>S. pneumoniae</i>','Principal causa de PAC; início súbito, febre alta, dor pleurítica','Consolidação lobar; escarro cor de ferrugem'],['<i>Klebsiella pneumoniae</i>','Etilismo e diabetes','Necrose; escarro em geleia de groselha'],['<i>Staphylococcus aureus</i>','Após influenza; usuários de drogas injetáveis','Cavitações, abscessos, pneumatoceles'],['<i>Pseudomonas aeruginosa</i>','Hospitalizados, ventilação mecânica, fibrose cística','Infiltrados multifocais; secreção esverdeada'],['<i>Mycoplasma pneumoniae</i>','Pneumonia atípica; sem parede celular, não responde a betalactâmicos','Tosse seca prolongada, infiltrado intersticial'],['<i>Legionella pneumophila</i>','Ar-condicionado e água parada','Confusão mental, diarreia, sódio baixo']])],
+['Pneumonias: escore CURB-65','<p>Um ponto para cada item: <b>C</b>onfusão mental; <b>U</b>reia acima de 50 mg/dL; f<b>R</b>equência respiratória de 30 ou mais por minuto; pressão <b>B</b>aixa (sistólica abaixo de 90 ou diastólica de 60 ou menos mmHg); idade de <b>65</b> anos ou mais.</p>'+tb(['Pontos','Risco','Conduta'],[['0 a 1','Baixo','Tratamento ambulatorial'],['2','Moderado','Considerar internação'],['3 ou mais','Alto','Internação; avaliar UTI com 4 ou 5 pontos']])],
+['Coqueluche',ul(['<b>Agente</b>: <i>Bordetella pertussis</i>, cocobacilo Gram-negativo.','<b>Toxinas</b>: toxina pertussis (linfocitose intensa) e citotoxina traqueal (destrói os cílios e acumula secreção).','<b>Transmissão</b>: gotículas respiratórias.'])+tb(['Fase','Duração','Características'],[['Catarral','1 a 2 semanas','Coriza, febre baixa, tosse leve; maior transmissibilidade'],['Paroxística','2 a 6 semanas','Crises de 5 a 10 tossidas numa só expiração, guincho inspiratório, cianose, vômitos'],['Convalescença','Semanas a meses','A tosse diminui aos poucos (a "tosse dos 100 dias")']])],
+['Como a coqueluche pode levar ao óbito','<p>Abaixo de 6 meses, o guincho costuma faltar e predominam apneia, cianose e convulsões, com risco de hipertensão pulmonar e óbito. Os bebês que ainda não completaram a vacinação são os mais atingidos.</p>'],
+['Coqueluche: diagnóstico, tratamento e vacina',ul(['Diagnóstico: swab de nasofaringe para PCR (método preferencial) ou cultura em meio específico.','Tratamento: macrolídeos (azitromicina ou claritromicina).','Vacinas: pentavalente aos 2, 4 e 6 meses, reforços com DTP, e <b>dTpa na gestante</b> a partir da 20ª semana, em cada gestação, para transferir anticorpos ao bebê.'])],
+['Difteria',ul(['<b>Agente</b>: <i>Corynebacterium diphtheriae</i>, bacilo Gram-positivo produtor da toxina diftérica, que bloqueia a síntese de proteínas.','<b>Sinal típico</b>: pseudomembrana branco-acinzentada e aderente nas amígdalas, faringe ou laringe, que sangra ao ser removida.','<b>Pescoço de touro</b>: edema do pescoço com linfonodos aumentados.','<b>Complicações</b>: obstrução das vias aéreas, miocardite e neuropatias.','<b>Diagnóstico laboratorial</b>: swab de orofaringe e nasofaringe para cultura, com confirmação da produção de toxina.','<b>Tratamento</b>: soro antidiftérico (prioridade), penicilina ou eritromicina e suporte das vias aéreas.','<b>Vacinas</b>: DTP, dT e pentavalente.'])]
+]},
+'micobacterias':{i:'Duas doenças crônicas causadas por micobactérias, ambas com tratamento gratuito e acompanhamento pelo SUS.',s:[
+['Tuberculose',ul(['<b>Agente</b>: <i>Mycobacterium tuberculosis</i>, micobactéria com parede rica em lipídios (ácidos micólicos), o que a torna resistente e álcool-ácido resistente.','<b>Transmissão</b>: inalação de aerossóis eliminados por pessoa com tuberculose pulmonar ativa ao tossir, falar ou espirrar.','<b>Quadro clínico</b> (pulmonar no adulto): tosse persistente, febre no fim da tarde, sudorese noturna, emagrecimento, fadiga e dor torácica. Tosse por três semanas ou mais é motivo para investigar.','<b>Tratamento</b>: esquema básico de 6 meses, com 2 meses de fase intensiva e 4 de manutenção.'])],
+['Infecção latente e doença ativa',tb(['','Infecção latente (ILTB)','Tuberculose ativa'],[['Sintomas','Não','Sim'],['Transmite','Não','Sim, na forma pulmonar'],['Situação','Bacilo contido pelo sistema imune; pode reativar','Bacilo se multiplica e causa lesões']])],
+['Hanseníase',ul(['<b>Agente</b>: <i>Mycobacterium leprae</i>, que atinge a pele e os nervos periféricos.','<b>Transmissão</b>: contato próximo e prolongado com pessoa com hanseníase não tratada, principalmente pelas vias respiratórias superiores.','<b>Manifestações</b>: manchas ou lesões com alteração de sensibilidade e comprometimento de nervos, que pode levar a incapacidades físicas.','<b>Tratamento</b>: poliquimioterapia (PQT) no SUS, por 6 meses nas formas paucibacilares e 12 meses nas multibacilares.'])]
+]},
+'fecal-oral':{i:'Enterobactérias transmitidas por água e alimentos contaminados estão entre as principais causas de doença diarreica aguda, e sua prevenção passa pelo saneamento.',s:[
+['Doença diarreica aguda (DDA)',ul(['Três ou mais evacuações amolecidas ou líquidas em 24 horas, que podem vir com náuseas, vômitos, febre e dor abdominal.','Costuma ser autolimitada, mas é perigosa para crianças pequenas e idosos por causa da desidratação.'])],
+['Principais enterobactérias',tb(['Agente','Destaque'],[['<i>Escherichia coli</i> (cepas patogênicas)','Diferentes patotipos causam desde diarreia aquosa até diarreia com sangue'],['<i>Shigella</i>','Disenteria: diarreia com sangue e muco, cólicas e febre; poucas bactérias bastam para infectar'],['<i>Salmonella</i>','Gastroenterite ligada a ovos, aves e alimentos mal conservados; <i>S.</i> Typhi causa febre tifoide']])],
+['Formas de contágio',ul(['Água contaminada por esgoto.','Alimentos mal lavados, mal cozidos ou mal conservados.','Mãos contaminadas e contato pessoa a pessoa.'])],
+['Coliformes fecais','<p>Bactérias que vivem no intestino de animais de sangue quente, com destaque para <i>E. coli</i>. Na água, indicam <b>contaminação fecal</b> e risco de presença de patógenos, por isso servem de indicadores da qualidade da água.</p>'],
+['Como a DDA pode levar ao óbito',chain(['Perda de água e eletrólitos','Desidratação','Hipovolemia','Choque'])+'<p>A reidratação, de preferência oral com sais de reidratação, é a principal medida para evitar o óbito.</p>']
+]},
+'ist':{i:'Infecções transmitidas principalmente por relações sexuais; várias também passam pelo sangue e hemoderivados ou da gestante para o bebê.',s:[
+['Agentes das IST',tb(['Tipo de agente','Exemplos'],[['Bactérias','Sífilis, gonorreia, clamídia'],['Vírus','HIV, HPV, HTLV, herpes simples, hepatites B e C'],['Fungos','Candidíase'],['Protozoários','Tricomoníase'],['Artrópodes','Piolho-da-púbis']])],
+['Sífilis',ul(['<b>Agente</b>: <i>Treponema pallidum</i>. Transmissão sexual e vertical (pela placenta).','<b>Fases</b>: primária (lesão no local de entrada, geralmente genital), secundária (lesões de pele), latente (sem sintomas, com a infecção presente) e terciária (sequelas neurológicas e cardiovasculares).','<b>Testes</b>: não treponêmico (VDRL), útil também para acompanhar o tratamento; treponêmicos (FTA-ABS, TPHA), que detectam anticorpos específicos contra o treponema.','<b>Tratamento</b>: penicilina.'])],
+['Sífilis congênita','<p>Pode ocorrer em qualquer fase da doença materna, com risco maior nas fases recentes: de 70% a 100% na primária, cerca de 40% na secundária e cerca de 10% na latente e tardia.</p>'+tb(['Forma','Achados'],[['Precoce (até 2 anos)','Fígado e baço aumentados, lesões de pele e ósseas, anemia, icterícia, meningite, prematuridade'],['Tardia (a partir de 2 anos)','Fronte olímpica, nariz em sela, dentes de Hutchinson, ceratite, surdez, alterações neurológicas']])],
+['HIV e aids',ul(['O HIV ataca o sistema imune, sobretudo os linfócitos T CD4; aids é a síndrome da fase avançada.','<b>Fases</b>: infecção aguda (febre, faringite, linfonodos aumentados, manchas na pele), latência (anos sem sintomas) e aids (infecções oportunistas, perda de peso, neoplasias).','<b>Diagnóstico</b>: sorologia (ELISA, Western blot, teste rápido). <b>CD4</b> avalia a imunidade; <b>carga viral</b> mede a replicação do vírus.','<b>TARV</b>: reduz a replicação e a carga viral e preserva a imunidade (exemplos: tenofovir, lamivudina, dolutegravir).','<b>Profilaxia</b>: PrEP antes da exposição, PEP depois da exposição, e medidas contra a transmissão vertical.'])],
+['HPV',ul(['Transmissão sexual. Causa verrugas cutâneas, condiloma acuminado (genital ou anal) e papilomatose respiratória.','Alguns tipos estão associados ao câncer do colo do útero.','<b>Detecção precoce</b>: exame citológico (Papanicolaou); a colposcopia examina o colo do útero com ampliação.','<b>Vacina</b>: previne a infecção pelos tipos incluídos, mas não trata infecção já existente.'])],
+['Retrovírus','<p>Vírus de RNA que usam a <b>transcriptase reversa</b> para converter seu RNA em DNA, que se integra ao material genético da célula hospedeira. Exemplos: HIV e HTLV.</p>'],
+['Hepatites B e C e HTLV',tb(['','Hepatite B','Hepatite C','HTLV'],[['Transmissão','Sexual, sanguínea e vertical','Principalmente sanguínea; também sexual e vertical','Sexual, sanguínea e amamentação'],['Prevenção','Vacina disponível no SUS','Sem vacina','Sem vacina; triagem do sangue e preservativo'],['Tratamento','Antivirais controlam a infecção crônica','Antivirais com altas taxas de cura','Sem antiviral específico; acompanhamento das complicações']])],
+['Doenças associadas ao HTLV',ul(['Leucemia/linfoma de células T do adulto.','Mielopatia associada ao HTLV (paraparesia espástica tropical).'])]
+]},
+'parasitoses':{i:'Doenças causadas por protozoários e helmintos, muitas delas ligadas à pobreza, ao saneamento precário e à presença de vetores.',s:[
+['Protozoários e helmintos',tb(['','Protozoários','Helmintos'],[['Organização','Unicelulares','Multicelulares (vermes)'],['Exemplos','<i>Trypanosoma cruzi</i>, <i>Leishmania</i>, <i>Toxoplasma gondii</i>, <i>Plasmodium</i>','<i>Schistosoma mansoni</i>, geo-helmintos, filárias']])],
+['Conceitos do ciclo biológico',tb(['Termo','Definição','Exemplo'],[['Hospedeiro definitivo','Onde o parasita atinge a fase adulta ou faz reprodução sexuada','Ser humano (esquistossomose); gato (toxoplasmose)'],['Hospedeiro intermediário','Onde ocorrem fases larvárias ou reprodução assexuada','Caramujo <i>Biomphalaria</i> (esquistossomose)'],['Vetor','Artrópode que transmite o agente; no vetor biológico o parasita se desenvolve','Barbeiro (Chagas), flebotomíneo (leishmaniose)'],['Reservatório','Onde o agente vive e se mantém na natureza','Cão (leishmaniose visceral urbana)']])],
+['Transmissão das principais parasitoses',tb(['Doença','Agente','Transmissão','Destaque'],[['Esquistossomose mansônica','<i>Schistosoma mansoni</i>','Larvas (cercárias) penetram a pele em água doce com caramujos infectados','Forma mais grave: hepatoesplênica'],['Doença de Chagas','<i>Trypanosoma cruzi</i>','Fezes de triatomíneos infectados em contato com pele lesada ou mucosas; também oral, transfusional e vertical','Formas graves: cardíaca e digestiva (megaesôfago, megacólon)'],['Toxoplasmose','<i>Toxoplasma gondii</i>','Ingestão de oocistos (água, verduras, solo) ou de cistos em carne crua ou malpassada; congênita','Grave na gestação e em imunossuprimidos'],['Leishmaniose visceral','<i>Leishmania infantum</i>','Picada de flebotomíneos (mosquito-palha) infectados','O cão é o principal reservatório urbano']])]
+]},
+'vetores':{i:'Insetos que transmitem os agentes de várias doenças tropicais negligenciadas. Conhecer sua biologia e seu ciclo de vida é o que orienta a vigilância e o controle.',s:[
+['Vigilância entomológica',ul(['Coleta e análise contínua de informações sobre os insetos vetores: espécies presentes, distribuição, densidade e índices de infestação.','Orienta onde e quando agir (eliminação de criadouros, controle químico e biológico) e ajuda a antecipar surtos.','Exemplos: levantamentos de infestação por <i>Aedes aegypti</i> nos imóveis, como o LIRAa, e armadilhas para ovos (ovitrampas).'])],
+['Ciclo de vida dos insetos vetores',tb(['Desenvolvimento','Fases','Exemplos'],[['Completo (holometábolos)','Ovo, larva, pupa e adulto','Mosquitos (<i>Aedes</i>, <i>Anopheles</i>, <i>Haemagogus</i>) e flebotomíneos'],['Incompleto (hemimetábolos)','Ovo, ninfa e adulto','Triatomíneos (barbeiros)']])+'<p>Nos mosquitos, larva e pupa são aquáticas: eliminar água parada interrompe o ciclo. Nos flebotomíneos, as formas imaturas se desenvolvem em solo úmido e rico em matéria orgânica.</p>'],
+['<i>Aedes aegypti</i> e as arboviroses',ul(['Vetor urbano de dengue, chikungunya e zika.','Apenas a fêmea é hematófaga, e pica principalmente durante o dia.','Põe os ovos nas paredes de recipientes com água parada; os ovos resistem à seca por meses e eclodem quando voltam a ter contato com a água.'])],
+['Febre amarela',ul(['Ciclo silvestre: mosquitos <i>Haemagogus</i> e <i>Sabethes</i>, com primatas não humanos como hospedeiros; o ser humano se infecta ao entrar na mata.','Ciclo urbano: transmissão pelo <i>Aedes aegypti</i>; não é registrado no Brasil desde 1942.','Prevenção: vacina disponível no SUS.'])],
+['Vetores das protozooses',tb(['Doença','Agente','Vetor','Destaque'],[['Malária','<i>Plasmodium</i>','Fêmeas de <i>Anopheles</i> (mosquito-prego)','Inseto holometábolo, com larvas aquáticas'],['Leishmanioses','<i>Leishmania</i>','Flebotomíneos (mosquito-palha)','Só as fêmeas são hematófagas; o cão é o reservatório urbano da forma visceral'],['Doença de Chagas','<i>Trypanosoma cruzi</i>','Triatomíneos (barbeiro)','Machos, fêmeas e ninfas são hematófagos; o parasita sai nas fezes do inseto']])]
+]}
+};
+const PO={
+'bacterias-respiratorias':['Quais são as bactérias mais comuns como causadoras de meningites?','Como se dá a transmissão das meningites bacterianas?','Como a coqueluche se manifesta?','Como a coqueluche pode levar ao óbito?','Como se faz o diagnóstico laboratorial da difteria?','Existe vacina para a coqueluche e a difteria?'],
+'micobacterias':['Como se dá a transmissão da tuberculose?','Como se define infecção latente da tuberculose (ILTB)?','Qual é o quadro clínico mais comum na tuberculose pulmonar no adulto?','Como a hanseníase é transmitida?','Por quanto tempo é o tratamento da tuberculose e da hanseníase?'],
+'fecal-oral':['Qual é o quadro clínico mais comum da doença diarreica aguda?','O que são os coliformes fecais?','Quais são as formas de contágio das enterobactérias causadoras de doença diarreica aguda?','Como a doença diarreica aguda por enterobactérias pode levar ao óbito?'],
+'ist':['Quais são as fases evolutivas da sífilis?','Qual é a diferença dos testes treponêmicos para os não treponêmicos?','Em que fase da gravidez acontece mais a transmissão transplacentária na sífilis?','O que é carga viral?','Em que situações se pode utilizar os antirretrovirais na profilaxia da infecção pelo HIV?','Qual é o melhor método para detecção precoce do câncer de colo uterino?','O que caracteriza um retrovírus?','Que doenças o HTLV pode provocar?','Quais são as formas de transmissão do HBV e do HCV?','Como é o tratamento do HTLV, do HBV e do HCV?'],
+'parasitoses':['Qual é a diferença entre protozoários e helmintos?','Em que regiões de Pernambuco a esquistossomose mansônica e a doença de Chagas são mais prevalentes?','Qual é a forma mais grave da esquistossomose mansônica?','Qual é a definição de vetor, hospedeiro intermediário, hospedeiro definitivo e reservatório?','Quais são as formas mais graves da doença de Chagas?','Por que os cães são importantes no ciclo biológico da leishmaniose visceral?','Quais são as formas mais comuns de transmissão da toxoplasmose aos seres humanos?']
+};
+
+/* ---------- listas ---------- */
+const LISTS=[
+{id:'lista-1',n:1,d:'fbsc1',p:1,t:'Bases biológicas e processo saúde-doença',qs:[
+{t:'organizacao',s:'Níveis de organização',q:'A organização biológica do corpo humano ocorre em diferentes níveis de complexidade. Qual alternativa apresenta a sequência correta, do nível mais simples ao mais complexo?',o:['Tecidos, células, órgãos, sistemas e organismo.','Células, tecidos, órgãos, sistemas e organismo.','Órgãos, células, tecidos, organismo e sistemas.','Células, órgãos, tecidos, sistemas e organismo.'],a:1,j:'Células semelhantes se agrupam em tecidos; tecidos diferentes formam órgãos; órgãos que atuam juntos compõem sistemas; e o conjunto dos sistemas forma o organismo. As demais alternativas invertem alguma etapa dessa hierarquia.'},
+{t:'organizacao',s:'Membrana plasmática',q:'O glicocálix é uma estrutura localizada na superfície externa da membrana plasmática. Qual é uma de suas principais funções?',o:['Participar da proteção, adesão e reconhecimento celular.','Produzir energia para as atividades metabólicas da célula.','Controlar diretamente a síntese de proteínas no núcleo.','Armazenar o material genético da célula.'],a:0,j:'O glicocálix é uma camada de glicoproteínas e glicolipídios voltada para fora da célula: protege, ajuda as células a se aderirem umas às outras e permite o reconhecimento celular (inclusive pelo sistema imune). Energia é papel das mitocôndrias; síntese proteica e material genético dependem do núcleo e dos ribossomos.'},
+{t:'organizacao',s:'Transporte pela membrana',q:'O transporte passivo é um mecanismo de passagem de substâncias pela membrana plasmática. Qual característica define esse tipo de transporte?',o:['Ocorre contra o gradiente de concentração, com gasto de ATP.','Depende exclusivamente de vesículas para transportar substâncias.','Ocorre a favor do gradiente de concentração, sem gasto de energia.','Transporta apenas moléculas de água entre os compartimentos celulares.'],a:2,j:'No transporte passivo as substâncias se movem do meio mais concentrado para o menos concentrado, sem gasto de ATP (difusão simples, difusão facilitada e osmose). A alternativa A descreve o transporte ativo; B, o transporte em bloco; D se refere só à osmose.'},
+{t:'organizacao',s:'Osmose',q:'A osmose é um tipo de transporte passivo fundamental para o equilíbrio hídrico das células. Como ocorre esse processo?',o:['A água se desloca do meio mais concentrado em solutos para o menos concentrado.','As moléculas de soluto atravessam a membrana sem participação da água.','A água se desloca sempre para o meio com menor concentração de solutos.','A água se desloca em direção ao meio com maior concentração de solutos.'],a:3,j:'Na osmose quem se move é a água, através de uma membrana semipermeável, do meio menos concentrado (hipotônico) para o mais concentrado em solutos (hipertônico), até equilibrar as concentrações. As alternativas A e C invertem o sentido; em B, o solvente não participa, o que contradiz a definição.'},
+{t:'organizacao',s:'Transporte ativo',q:'A bomba de sódio e potássio é um mecanismo de transporte ativo presente na membrana plasmática. Qual é seu funcionamento?',o:['Transporta três íons de sódio para dentro e dois de potássio para fora da célula, sem gasto energético.','Transporta três íons de sódio para fora e dois de potássio para dentro da célula, com gasto de ATP.','Transporta dois íons de sódio para fora e três de potássio para dentro da célula, sem gasto de ATP.','Permite a passagem livre de sódio e potássio, sem participação de proteínas.'],a:1,j:'A Na⁺/K⁺-ATPase expulsa 3 Na⁺ e coloca 2 K⁺ para dentro da célula a cada ciclo, contra os gradientes, por isso gasta ATP. Ela mantém o sódio mais concentrado fora e o potássio mais concentrado dentro, base do impulso nervoso e do controle do volume celular.'},
+{t:'organizacao',s:'Transporte em bloco',q:'A endocitose e a exocitose são mecanismos de transporte realizados por vesículas. Qual alternativa apresenta corretamente a diferença entre esses processos?',o:['A endocitose libera substâncias para fora da célula, enquanto a exocitose promove sua entrada.','Ambos os processos transportam substâncias exclusivamente por difusão simples.','A endocitose permite a entrada de materiais na célula, enquanto a exocitose libera materiais para o meio externo.','Ambos ocorrem apenas em células que não possuem membrana plasmática.'],a:2,j:'Endo = para dentro: a membrana envolve o material e forma uma vesícula (fagocitose, pinocitose). Exo = para fora: vesículas se fundem à membrana e liberam seu conteúdo, como na secreção de hormônios e anticorpos. Os dois processos usam vesículas e energia, não difusão simples.'},
+{t:'organizacao',s:'Órgãos linfoides',q:'Os órgãos linfoides são fundamentais para o funcionamento do sistema imunológico. Qual alternativa apresenta corretamente a classificação desses órgãos?',o:['Medula óssea e timo são órgãos linfoides secundários, enquanto baço e linfonodos são primários.','Medula óssea e timo são órgãos linfoides primários, enquanto baço e linfonodos são secundários.','Baço e timo são órgãos primários, enquanto medula óssea e linfonodos são secundários.','Todos os órgãos linfoides são classificados como primários.'],a:1,j:'Primários são onde os linfócitos são produzidos e amadurecem: medula óssea (linfócitos B) e timo (linfócitos T). Secundários são onde os linfócitos encontram os antígenos e a resposta é ativada: baço, linfonodos e tecidos linfoides das mucosas.'},
+{t:'agente-hospedeiro',s:'Tríade ecológica',q:'A tríade ecológica é utilizada para compreender a ocorrência das doenças. Quais elementos compõem essa tríade?',o:['Agente, hospedeiro e ambiente.','Sintoma, diagnóstico e tratamento.','Vírus, bactéria e parasita.','Prevenção, transmissão e recuperação.'],a:0,j:'O modelo da tríade ecológica explica a doença pela interação entre agente, hospedeiro e ambiente; o adoecimento acontece quando esse equilíbrio se rompe. As outras alternativas listam etapas do cuidado ou tipos de agente, não os componentes do modelo.'},
+{t:'agente-hospedeiro',s:'Patogenicidade e virulência',q:'Na epidemiologia, os conceitos de patogenicidade e virulência são utilizados para caracterizar os agentes infecciosos. Qual alternativa apresenta a diferença correta entre eles?',o:['Patogenicidade é a capacidade de transmissão, enquanto virulência é a capacidade de sobrevivência no ambiente.','Patogenicidade é a resistência do hospedeiro, enquanto virulência é a quantidade de agentes infecciosos.','Patogenicidade é a capacidade de provocar doença, enquanto virulência está relacionada ao grau de gravidade que essa doença pode apresentar.','Patogenicidade e virulência são conceitos que indicam exclusivamente a forma de transmissão de uma doença.'],a:2,j:'Patogenicidade responde "o agente causa doença em quem infecta?"; virulência responde "quão grave é essa doença?" (formas graves, sequelas, óbitos). Resistência pertence ao hospedeiro, e quantidade de agentes é carga parasitária ou dose infectante.'},
+{t:'agente-hospedeiro',s:'Fatores do adoecimento',q:'A ocorrência de doenças em uma população pode ser influenciada por diferentes fatores. Qual alternativa apresenta fatores que interferem nesse processo?',o:['Apenas a idade e o sexo dos indivíduos.','Exclusivamente a presença de agentes infecciosos no ambiente.','Somente a disponibilidade de serviços de saúde.','Carga parasitária, resistência do hospedeiro, condições socioeconômicas e fatores ambientais.'],a:3,j:'O adoecimento é multifatorial: depende do agente (carga parasitária), do hospedeiro (imunidade, nutrição, idade) e das condições de vida e do ambiente (renda, moradia, saneamento). As alternativas com "apenas", "exclusivamente" e "somente" reduzem o processo a um único fator.'}
+]},
+{id:'lista-2',n:2,d:'fbsc1',p:1,t:'Meningites, coqueluche, difteria e micobactérias',qs:[
+{t:'bacterias-respiratorias',s:'Meningites: transmissão',q:'A meningite bacteriana é uma doença infecciosa que provoca inflamação das meninges, estruturas que envolvem o cérebro e a medula espinhal. Como ocorre, principalmente, sua transmissão?',o:['Pela ingestão de alimentos contaminados.','Pelo contato com água contaminada por fezes.','Por gotículas e secreções respiratórias de pessoas infectadas ou colonizadas, dependendo do agente.','Pela picada de mosquitos transmissores.'],a:2,j:'Os principais agentes (meningococo, pneumococo e Hib) colonizam a nasofaringe e passam de pessoa a pessoa por gotículas e secreções respiratórias, inclusive a partir de portadores sem sintomas. Há exceções por agente, como a <i>Listeria</i> (alimentos), mas não há transmissão hídrica nem vetorial.'},
+{t:'bacterias-respiratorias',s:'Meningites: agentes',q:'Entre os agentes causadores de meningite bacteriana, destacam-se Neisseria meningitidis, Streptococcus pneumoniae e Haemophilus influenzae tipo b. Qual alternativa apresenta uma característica epidemiológica correta desses agentes?',o:['O meningococo pode provocar surtos e apresentar evolução rápida, enquanto o pneumococo está associado a casos graves da doença.','Todos esses agentes são transmitidos exclusivamente por alimentos contaminados.','O pneumococo é transmitido por mosquitos, enquanto o meningococo é transmitido pela água.','Estes agentes provocam apenas infecções leves, sem risco de complicações.'],a:0,j:'O meningococo causa surtos e pode evoluir em horas para meningococcemia, por isso a suspeita é de notificação imediata. O pneumococo se associa a formas graves, alta letalidade e sequelas. Os três são transmitidos por via respiratória e podem causar complicações sérias.'},
+{t:'bacterias-respiratorias',s:'Coqueluche',q:'A coqueluche é uma doença respiratória causada pela bactéria Bordetella pertussis. Qual alternativa apresenta corretamente sua transmissão e suas manifestações características?',o:['Transmissão por água contaminada, acompanhada de diarreia e dor abdominal.','Transmissão por vetores, com febre e lesões na pele.','Transmissão por contato com solo contaminado, causando feridas e alterações neurológicas.','Transmissão por gotículas respiratórias, com crises intensas de tosse, vômitos e possível guincho inspiratório.'],a:3,j:'A <i>B. pertussis</i> passa por gotículas. Na fase paroxística surgem crises de 5 a 10 tossidas numa só expiração, seguidas de inspiração forçada com guincho, cianose e vômitos após a tosse.'},
+{t:'bacterias-respiratorias',s:'Coqueluche: vacinação',q:'Qual vacina é utilizada na prevenção da coqueluche e faz parte do calendário de vacinação, sendo especialmente importante para a proteção de gestantes e recém-nascidos?',o:['BCG.','Tríplice viral.','dTpa.','Hepatite B.'],a:2,j:'A dTpa (tríplice bacteriana acelular do adulto) é aplicada na gestante a partir da 20ª semana, em cada gestação; os anticorpos atravessam a placenta e protegem o bebê até ele completar a pentavalente (2, 4 e 6 meses). BCG protege contra formas graves de tuberculose e a tríplice viral, contra sarampo, caxumba e rubéola.'},
+{t:'bacterias-respiratorias',s:'Difteria',q:'A difteria é uma doença bacteriana que pode comprometer as vias respiratórias. Qual manifestação clínica é característica dessa doença?',o:['Lesões circulares com perda de sensibilidade.','Pseudomembrana branco-acinzentada na garganta, que pode sangrar quando removida.','Tosse seca acompanhada exclusivamente de febre vespertina.','Úlceras genitais geralmente indolores.'],a:1,j:'A toxina diftérica provoca necrose e forma uma pseudomembrana espessa, acinzentada e aderente sobre amígdalas, faringe ou laringe, que sangra ao ser raspada. Lesões com perda de sensibilidade lembram hanseníase; febre vespertina, tuberculose; úlcera genital indolor, sífilis primária.'},
+{t:'micobacterias',s:'Tuberculose: agente',q:'A tuberculose é causada pela bactéria Mycobacterium tuberculosis. Qual alternativa apresenta corretamente uma característica desse agente e sua forma de transmissão?',o:['É um vírus transmitido por contato com sangue contaminado.','É uma bactéria transmitida exclusivamente por alimentos e água.','É um fungo transmitido por contato direto com lesões na pele.','É uma micobactéria com parede celular rica em lipídios, transmitida principalmente pela inalação de aerossóis contendo o agente.'],a:3,j:'<i>M. tuberculosis</i> é uma bactéria (micobactéria) com parede rica em lipídios, os ácidos micólicos, que lhe dão resistência e a propriedade álcool-ácido resistente. A transmissão se dá pela inalação de aerossóis eliminados por quem tem tuberculose pulmonar ativa.'},
+{t:'micobacterias',s:'Infecção latente',q:'A tuberculose pode apresentar-se na forma latente ou ativa. Qual alternativa caracteriza corretamente a infecção latente?',o:['O indivíduo apresenta tosse persistente e transmite a doença por via respiratória.','O indivíduo apresenta sintomas graves e necessita obrigatoriamente de internação.','O indivíduo está infectado, mas não apresenta sintomas nem transmite a doença, podendo ocorrer reativação posteriormente.','O indivíduo não teve contato com a bactéria e apresenta imunidade permanente.'],a:2,j:'Na ILTB o bacilo está no organismo, mas contido pelo sistema imune: não há sintomas nem transmissão. Se a imunidade cair, pode haver reativação, por isso grupos de risco recebem tratamento preventivo. A alternativa A descreve a doença ativa.'},
+{t:'micobacterias',s:'Tuberculose: quadro clínico',q:'A tuberculose pulmonar ativa pode apresentar manifestações clínicas características. Qual alternativa apresenta corretamente alguns desses sinais e sintomas?',o:['Tosse persistente, febre vespertina, sudorese noturna, fadiga e dor torácica.','Diarreia intensa, vômitos e manchas avermelhadas pelo corpo.','Lesões cutâneas sem alteração respiratória e perda de sensibilidade.','Dor abdominal, icterícia e sangramento nasal.'],a:0,j:'O quadro típico no adulto inclui tosse persistente (três semanas ou mais já justificam investigar), febre no fim da tarde, sudorese noturna, emagrecimento, fadiga e dor torácica. As demais alternativas descrevem quadros digestivos, de hanseníase ou hepáticos.'},
+{t:'micobacterias',s:'Hanseníase: transmissão',q:'A hanseníase é uma doença infecciosa causada pelo Mycobacterium leprae. Como ocorre sua transmissão e quais estruturas podem ser comprometidas?',o:['Pela ingestão de água contaminada, atingindo principalmente o sistema digestório.','Por contato próximo e prolongado, principalmente por via respiratória, com pessoa não tratada, podendo comprometer a pele e os nervos periféricos.','Pela picada de mosquitos, atingindo principalmente o fígado.','Por contato com sangue contaminado, comprometendo exclusivamente os pulmões.'],a:1,j:'O <i>M. leprae</i> é eliminado pelas vias aéreas superiores de pessoas não tratadas e exige contato próximo e prolongado. Ele tem afinidade por pele e nervos periféricos, o que explica as manchas com alteração de sensibilidade e o risco de incapacidades.'},
+{t:'micobacterias',s:'Hanseníase: tratamento',q:'O tratamento da hanseníase é realizado por meio da poliquimioterapia disponibilizada pelo Sistema Único de Saúde (SUS). Qual alternativa apresenta corretamente uma característica desse tratamento?',o:['É realizado exclusivamente com medicamentos antivirais durante 30 dias.','É indicado apenas para pessoas que apresentam perda completa da sensibilidade.','É realizado sem medicamentos, por meio de acompanhamento clínico.','A duração varia conforme a classificação da doença, podendo ser de 6 a 12 meses.'],a:3,j:'A PQT associa antibióticos e é gratuita no SUS: 6 meses nas formas paucibacilares e 12 meses nas multibacilares. É indicada para todos os diagnosticados, não só para quem já perdeu sensibilidade; tratar cedo evita incapacidades e interrompe a transmissão.'}
+]},
+{id:'lista-3',n:3,d:'fbsc1',p:2,t:'Doenças diarreicas, IST, hepatites e parasitoses',qs:[
+{t:'fecal-oral',s:'Doença diarreica aguda',q:'As doenças diarreicas agudas podem estar relacionadas ao consumo de água e alimentos contaminados. Qual é a principal via de transmissão dessas doenças?',o:['Via fecal-oral, pela ingestão de água ou alimentos contaminados por agentes infecciosos.','Via respiratória, pela inalação de gotículas contaminadas.','Via sanguínea, por transfusões e compartilhamento de agulhas.','Via vetorial, por meio da picada de insetos.'],a:0,j:'Os agentes saem pelas fezes de uma pessoa e chegam à boca de outra por água, alimentos ou mãos contaminadas. Por isso saneamento, água tratada e higiene são as principais medidas de prevenção.'},
+{t:'fecal-oral',s:'Coliformes fecais',q:'Os coliformes fecais são utilizados como indicadores da qualidade da água. O que a presença desses microrganismos pode indicar?',o:['Que a água apresenta quantidade adequada de minerais.','Que a água está livre de qualquer agente infeccioso.','Que existe possível contaminação por material fecal, indicando risco de presença de microrganismos patogênicos.','Que a água apresenta concentração elevada de oxigênio.'],a:2,j:'Os coliformes termotolerantes, sobretudo a <i>E. coli</i>, vivem no intestino de animais de sangue quente. Encontrá-los na água indica contaminação por fezes e, portanto, risco de presença de patógenos entéricos, mesmo que eles não tenham sido pesquisados diretamente.'},
+{t:'fecal-oral',s:'Complicações',q:'A diarreia pode provocar perda excessiva de água e eletrólitos, levando à desidratação. Em casos graves, qual complicação pode ocorrer?',o:['Hipertensão arterial e aumento do volume sanguíneo.','Hiperglicemia e aumento da produção de urina.','Aumento da oxigenação dos tecidos e melhora da circulação.','Hipovolemia, redução do volume circulante e possível choque.'],a:3,j:'A perda de líquidos reduz o volume de sangue circulante (hipovolemia), o que diminui a perfusão dos órgãos e pode levar ao choque hipovolêmico, principal causa de óbito por diarreia. As outras alternativas descrevem o efeito contrário.'},
+{t:'ist',s:'Sífilis: fases',q:'A sífilis é uma infecção sexualmente transmissível causada pela bactéria Treponema pallidum. Quais são as principais fases clínicas da doença?',o:['Aguda, crônica, terminal e recorrente.','Primária, secundária, latente e terciária.','Inicial, intermediária, avançada e irreversível.','Congênita, respiratória, intestinal e sistêmica.'],a:1,j:'Primária: lesão no local de entrada. Secundária: lesões de pele e sintomas gerais. Latente: sem sintomas, mas com infecção presente. Terciária: sequelas neurológicas e cardiovasculares. "Congênita" é uma forma de transmissão, não uma fase.'},
+{t:'ist',s:'Sífilis congênita',q:'A sífilis durante a gestação representa um risco importante para a saúde fetal. Quais complicações podem estar associadas à sífilis congênita?',o:['Apenas alterações respiratórias leves e passageiras.','Exclusivamente alterações dermatológicas após os cinco anos de idade.','Somente baixo peso ao nascer, sem outros riscos.','Abortamento, natimortalidade, prematuridade e alterações clínicas no recém-nascido.'],a:3,j:'O treponema atravessa a placenta em qualquer fase da doença materna, com risco maior nas fases recentes. Pode causar aborto, natimorto, prematuridade e manifestações precoces (até 2 anos) ou tardias. Por isso a gestante é testada no pré-natal e tratada com penicilina.'},
+{t:'ist',s:'HIV: replicação',q:'O HIV é um retrovírus que utiliza uma enzima específica para transformar seu material genético. Qual é a função da transcriptase reversa?',o:['Transformar o DNA viral em proteínas diretamente.','Destruir os linfócitos T CD4 por meio da produção de anticorpos.','Converter o RNA viral em DNA, permitindo sua integração ao material genético da célula hospedeira.','Impedir a entrada do vírus nas células do sistema imunológico.'],a:2,j:'O genoma do HIV é de RNA. A transcriptase reversa faz o caminho "ao contrário" (RNA → DNA), e esse DNA é integrado ao genoma do linfócito CD4, que passa a produzir novos vírus. Essa enzima é alvo de vários antirretrovirais.'},
+{t:'ist',s:'HIV: tratamento',q:'A terapia antirretroviral (TARV) é fundamental para o tratamento da infecção pelo HIV. Qual é seu principal objetivo?',o:['Eliminar imediatamente todos os vírus presentes no organismo.','Impedir a transmissão do HIV por meio de antibióticos.','Estimular a multiplicação do vírus para acelerar a resposta imunológica.','Reduzir a replicação viral, diminuir a carga viral e preservar a função do sistema imunológico.'],a:3,j:'A TARV bloqueia etapas da replicação, reduz a carga viral (muitas vezes a níveis indetectáveis) e permite a recuperação dos linfócitos CD4. Ela não elimina o vírus do organismo e não usa antibióticos, que não agem sobre vírus.'},
+{t:'ist',s:'Hepatites B e C',q:'As hepatites virais B e C apresentam diferenças importantes em relação à prevenção e ao tratamento. Qual alternativa está correta?',o:['Ambas possuem vacinas disponíveis e são tratadas exclusivamente com antibióticos.','A hepatite B possui vacina, enquanto a hepatite C não possui vacina e pode apresentar altas taxas de cura com antivirais.','A hepatite C possui vacina, enquanto a hepatite B não possui formas de prevenção.','Ambas são transmitidas exclusivamente por água e alimentos contaminados.'],a:1,j:'Só a hepatite B tem vacina, disponível no SUS desde o nascimento. A hepatite C não tem vacina, mas os antivirais atuais curam a grande maioria dos casos. As duas são virais (antibiótico não trata) e se transmitem por sangue, relações sexuais e via vertical, não por água e alimentos.'},
+{t:'parasitoses',s:'Ciclo biológico',q:'Na epidemiologia das doenças parasitárias, os conceitos de vetor, hospedeiro intermediário e hospedeiro definitivo são importantes para compreender os ciclos de transmissão. Qual alternativa apresenta a definição correta de hospedeiro definitivo?',o:['Organismo no qual o parasita realiza sua reprodução sexuada ou atinge a fase adulta, conforme o ciclo biológico.','Organismo que transporta mecanicamente o parasita, sem participação em seu desenvolvimento.','Ambiente externo no qual o parasita permanece durante todo o ciclo de vida.','Organismo no qual o parasita nunca realiza qualquer etapa de desenvolvimento.'],a:0,j:'No hospedeiro definitivo o parasita chega à fase adulta ou se reproduz sexuadamente: o ser humano na esquistossomose, o gato na toxoplasmose. A alternativa B descreve um vetor mecânico; o hospedeiro intermediário abriga as fases larvárias ou assexuadas, como o caramujo na esquistossomose.'},
+{t:'parasitoses',s:'Formas de transmissão',q:'As doenças parasitárias apresentam diferentes formas de transmissão. Qual alternativa relaciona corretamente as doenças às suas formas de transmissão?',o:['Esquistossomose: picada do mosquito; doença de Chagas: água contaminada; toxoplasmose: contato com gotículas; leishmaniose visceral: contato sexual.','Esquistossomose: contato direto entre pessoas; doença de Chagas: ingestão de água tratada; toxoplasmose: picada de carrapato; leishmaniose visceral: transmissão respiratória.','Esquistossomose: penetração de larvas pela pele em água contaminada; doença de Chagas: contato com fezes de triatomíneos infectados; toxoplasmose: ingestão de oocistos ou cistos e transmissão congênita; leishmaniose visceral: picada de flebotomíneos infectados.','Esquistossomose: transmissão respiratória; doença de Chagas: contato com solo contaminado; toxoplasmose: picada de mosquito; leishmaniose visceral: ingestão de alimentos contaminados por bactérias.'],a:2,j:'Esquistossomose: cercárias liberadas pelo caramujo penetram a pele em água doce. Chagas: o barbeiro defeca ao picar e o <i>T. cruzi</i> entra por lesões ou mucosas. Toxoplasmose: oocistos (fezes de gato) ou cistos em carne malpassada, além da via congênita. Leishmaniose visceral: picada do mosquito-palha, com o cão como reservatório.'}
+]},
+{id:'lista-4',n:4,d:'fbsc1',p:2,t:'Enterobactérias, IST, parasitoses e vetores',qs:[
+{t:'fecal-oral',s:'Enterobactérias',q:'Escherichia coli, Shigella e Salmonella são enterobactérias associadas à doença diarreica aguda. Qual alternativa relaciona corretamente esses agentes às suas características?',o:['E. coli: transmitida exclusivamente por gotículas respiratórias; Shigella: causa pseudomembrana na garganta; Salmonella: transmitida pela picada de mosquitos.','Shigella: pode causar disenteria, com diarreia acompanhada de sangue e muco; Salmonella: pode ser causadora de infecções como a salmonelose e a febre tifoide; E. coli: habitante normal do intestino, usada como indicador de contaminação fecal e com algumas cepas capazes de causar diarreia.','Todas as cepas de E. coli são patogênicas e devem estar ausentes do intestino humano saudável.','Shigella, Salmonella e E. coli são vírus tratados exclusivamente com antivirais.'],a:1,j:'A <i>Shigella</i> causa disenteria: diarreia com sangue e muco, cólicas e febre. A <i>Salmonella</i> causa gastroenterites (salmonelose) e, no caso da <i>S.</i> Typhi, a febre tifoide. A <i>E. coli</i> faz parte da microbiota intestinal normal, por isso indica contaminação fecal na água, e só algumas cepas são patogênicas. As três são bactérias transmitidas pela via fecal-oral, não por gotículas nem por mosquitos.'},
+{t:'ist',s:'HPV',q:'O papilomavírus humano (HPV) é transmitido principalmente por via sexual. Qual alternativa apresenta corretamente suas manifestações e formas de prevenção e detecção?',o:['O HPV é uma bactéria tratada com penicilina, sem relação com qualquer tipo de câncer.','A vacina contra o HPV é indicada para tratar e eliminar infecções já estabelecidas.','O HPV causa exclusivamente lesões respiratórias, sem acometer a região genital ou anal.','O HPV pode causar verrugas cutâneas e condiloma acuminado; alguns tipos estão associados ao câncer do colo do útero, cuja detecção precoce é feita pelo exame citológico, e a vacina previne a infecção pelos tipos incluídos.'],a:3,j:'O HPV é um vírus que causa verrugas cutâneas, condiloma acuminado (genital ou anal) e papilomatose respiratória. Alguns tipos estão associados ao câncer do colo do útero, cuja detecção precoce é feita pelo exame citológico (Papanicolaou). A vacina previne a infecção pelos tipos que contém, mas não trata uma infecção já existente.'},
+{t:'ist',s:'HTLV',q:'O HTLV, assim como o HIV, é um retrovírus. Qual alternativa apresenta corretamente doenças associadas a esse vírus e suas formas de transmissão?',o:['Leucemia/linfoma de células T do adulto e mielopatia associada ao HTLV; transmissão por via sexual, sanguínea e pela amamentação.','Febre tifoide e disenteria; transmissão pela ingestão de água contaminada.','Tuberculose e hanseníase; transmissão por aerossóis respiratórios.','Dengue e zika; transmissão pela picada do Aedes aegypti.'],a:0,j:'Como retrovírus, o HTLV integra seu material genético ao do linfócito T infectado. Pode causar leucemia/linfoma de células T do adulto e a mielopatia associada ao HTLV (paraparesia espástica tropical). É transmitido por relações sexuais, sangue e hemoderivados e amamentação. As outras alternativas trazem doenças bacterianas ou arboviroses.'},
+{t:'parasitoses',s:'Esquistossomose',q:'A esquistossomose mansônica é uma parasitose causada pelo Schistosoma mansoni, cujo ciclo envolve o ser humano e um caramujo. Qual alternativa está correta?',o:['O ser humano se infecta pela picada de mosquitos, e a forma mais grave é a cutânea.','O caramujo é o hospedeiro definitivo, pois nele o verme atinge a fase adulta.','O caramujo do gênero Biomphalaria é o hospedeiro intermediário, o ser humano se infecta pela penetração de cercárias na pele em contato com água contaminada, e a forma mais grave da doença é a hepatoesplênica.','A transmissão ocorre de pessoa para pessoa por gotículas respiratórias.'],a:2,j:'O <i>S. mansoni</i> faz sua fase assexuada no caramujo <i>Biomphalaria</i> (hospedeiro intermediário), que libera cercárias na água doce. Elas penetram a pele humana, e o verme atinge a fase adulta no ser humano (hospedeiro definitivo). A forma mais grave é a hepatoesplênica, com fibrose do fígado e hipertensão portal.'},
+{t:'parasitoses',s:'Leishmaniose visceral',q:'Na leishmaniose visceral, o cão tem grande importância epidemiológica em áreas urbanas. Qual alternativa explica corretamente esse papel?',o:['O cão é o vetor da doença, transmitindo o parasita ao ser humano pela mordida.','O cão é o principal reservatório doméstico do parasita, servindo como fonte de infecção para os flebotomíneos, que depois podem picar o ser humano.','O cão é hospedeiro intermediário obrigatório e elimina ovos do parasita nas fezes.','O cão não participa do ciclo, que envolve apenas o ser humano e caramujos.'],a:1,j:'Em áreas urbanas, o cão infectado é o principal reservatório da <i>Leishmania</i>: o flebotomíneo se infecta ao picá-lo e depois transmite o parasita ao ser humano. O cão não é vetor, não transmite pela mordida e não elimina ovos, já que a leishmânia é um protozoário e não um verme.'},
+{t:'vetores',s:'Vigilância entomológica',q:'A vigilância entomológica é uma das estratégias da vigilância em saúde. Em que ela consiste?',o:['Na coleta e análise contínua de informações sobre os insetos vetores, como espécies presentes, distribuição e níveis de infestação, para orientar as ações de controle e prevenir a transmissão de doenças.','No tratamento clínico dos pacientes que adoeceram por doenças transmitidas por vetores.','Na aplicação de vacinas em toda a população exposta a insetos.','Na eliminação definitiva de todos os insetos do ambiente, sem necessidade de monitoramento.'],a:0,j:'A vigilância entomológica monitora continuamente os vetores (espécies, distribuição, densidade e índices de infestação) para decidir onde e quando agir e para antecipar o risco de transmissão. Ela não trata pacientes nem vacina, e seu objetivo não é eliminar todos os insetos, mas reduzir o risco com base em informação.'},
+{t:'vetores',s:'Aedes aegypti',q:'O Aedes aegypti é o principal vetor urbano da dengue, da chikungunya e da zika. Qual característica de sua biologia é importante para as ações de controle?',o:['Machos e fêmeas se alimentam de sangue, e a postura dos ovos ocorre em rios de água corrente.','O mosquito vive apenas em matas, sem contato com ambientes domésticos.','O mosquito tem hábito exclusivamente noturno, e seus ovos morrem rapidamente fora da água.','Apenas a fêmea é hematófaga; ela deposita os ovos nas paredes de recipientes que acumulam água parada, e esses ovos resistem à dessecação por meses.'],a:3,j:'Só a fêmea do <i>Aedes aegypti</i> pica, porque precisa de sangue para a maturação dos ovos. Ela os deposita nas paredes de recipientes com água parada, perto das casas, e esses ovos resistem meses à seca. Por isso o controle depende de eliminar criadouros e limpar os recipientes. O mosquito é urbano e pica principalmente durante o dia.'},
+{t:'vetores',s:'Ciclo de vida',q:'Os mosquitos, como Aedes e Anopheles, são insetos de desenvolvimento completo (holometábolos). Qual alternativa apresenta corretamente as fases do seu ciclo de vida?',o:['Ovo, ninfa e adulto, todas em ambiente terrestre.','Larva e adulto, sem a fase de ovo.','Ovo, larva, pupa e adulto, sendo as fases imaturas (larva e pupa) aquáticas.','O adulto nasce diretamente do ovo, sem fases intermediárias.'],a:2,j:'Os holometábolos passam por metamorfose completa: ovo, larva, pupa e adulto. Nos mosquitos, larva e pupa vivem na água, por isso eliminar água parada interrompe o ciclo. Ovo, ninfa e adulto (alternativa A) é o ciclo dos hemimetábolos, como os triatomíneos.'},
+{t:'vetores',s:'Febre amarela',q:'A febre amarela é uma arbovirose que apresenta ciclos de transmissão silvestre e urbano. Qual alternativa está correta?',o:['No ciclo silvestre, o vírus é transmitido por mosquitos dos gêneros Haemagogus e Sabethes, tendo primatas não humanos como hospedeiros; no ciclo urbano, o vetor é o Aedes aegypti; e existe vacina disponível no SUS.','A febre amarela é transmitida por contato sexual e não possui vacina.','O ciclo silvestre é mantido por triatomíneos, e o urbano, por flebotomíneos.','A febre amarela é uma doença bacteriana transmitida pela água contaminada.'],a:0,j:'No ciclo silvestre, mosquitos <i>Haemagogus</i> e <i>Sabethes</i> transmitem o vírus entre macacos, e o ser humano se infecta ao entrar na mata. No ciclo urbano, o vetor é o <i>Aedes aegypti</i>, mas esse ciclo não é registrado no Brasil desde 1942. A vacina está disponível no SUS. A febre amarela é causada por um vírus, não por bactéria.'},
+{t:'vetores',s:'Vetores das protozooses',q:'As protozooses transmitidas por vetores são importantes doenças tropicais negligenciadas. Qual alternativa relaciona corretamente as doenças aos seus vetores?',o:['Malária: Aedes aegypti; leishmaniose: triatomíneos; doença de Chagas: flebotomíneos.','Malária: carrapatos; leishmaniose: caramujos; doença de Chagas: Aedes aegypti.','Malária: flebotomíneos; leishmaniose: Anopheles; doença de Chagas: moscas domésticas.','Malária: fêmeas de mosquitos do gênero Anopheles (mosquito-prego); leishmaniose: flebotomíneos (mosquito-palha); doença de Chagas: triatomíneos (barbeiro), em que machos e fêmeas são hematófagos.'],a:3,j:'Malária: o <i>Plasmodium</i> é transmitido pela fêmea do <i>Anopheles</i>. Leishmanioses: a <i>Leishmania</i> é transmitida pela picada de flebotomíneos. Doença de Chagas: o <i>T. cruzi</i> é eliminado nas fezes dos triatomíneos, nos quais machos, fêmeas e ninfas se alimentam de sangue.'}
+]}
+];
+const QN=LISTS.reduce((s,l)=>s+l.qs.length,0);
+
+/* ---------- estado ---------- */
+let QS={};
+let pend={mode:null,q:null};
+const dv={area:'todas',prova:0};
+const H=window.claude&&window.claude.hot;
+
+/* ---------- tema ---------- */
+const tg=document.getElementById('tema');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const paintTg=()=>{const d=isDark();tg.innerHTML=d?IC.sun:IC.moon;tg.setAttribute('aria-label',d?'Ativar modo claro':'Ativar modo escuro');tg.title=d?'Modo claro':'Modo escuro'};
+tg.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;store.set('fbsc-tema',n);paintTg()});
+new MutationObserver(paintTg).observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- figuras ---------- */
+function micro(){
+let spikes='';
+for(let k=0;k<12;k++){const a=k*Math.PI/6,x1=315+21*Math.cos(a),y1=165+21*Math.sin(a),x2=315+31*Math.cos(a),y2=165+31*Math.sin(a);spikes+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#272727" stroke-width="3"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4.2" fill="#FED766" stroke="#272727" stroke-width="1.5"/>`}
+const dc=[[255,272,-20],[292,252,15],[276,304,40],[318,288,-5]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="-8" cy="0" rx="9" ry="10.5" fill="#009FB7" stroke="#272727" stroke-width="2"/><ellipse cx="8" cy="0" rx="9" ry="10.5" fill="#009FB7" stroke="#272727" stroke-width="2"/><ellipse cx="-10" cy="-3" rx="3" ry="4" fill="#fff" opacity=".5"/></g>`).join('');
+const bc=[[90,258,28],[128,292,-14],[86,306,62],[150,322,8]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-23" y="-8.5" width="46" height="17" rx="8.5" fill="#696773" stroke="#272727" stroke-width="2"/><rect x="-17" y="-5" width="22" height="4" rx="2" fill="#fff" opacity=".35"/></g>`).join('');
+let w='M200 82';for(let k=0;k<6;k++)w+=` q8 ${k%2?12:-12} 16 0`;
+return `<svg viewBox="0 0 420 420" role="img" aria-label="Campo de microscópio com célula, vírus, diplococos, bacilos e espiroqueta">
+<defs><radialGradient id="fld" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9ecf1"/></radialGradient><clipPath id="fc"><circle cx="210" cy="210" r="176"/></clipPath></defs>
+<circle cx="210" cy="216" r="200" fill="#000" opacity=".18"/>
+<circle cx="210" cy="210" r="200" fill="#272727"/><circle cx="210" cy="210" r="188" fill="#696773"/><circle cx="210" cy="210" r="184" fill="#272727"/>
+<circle cx="210" cy="210" r="176" fill="url(#fld)"/>
+<g clip-path="url(#fc)">
+<g stroke="#009FB7" stroke-width="1" opacity=".35"><line x1="34" y1="210" x2="386" y2="210"/><line x1="210" y1="34" x2="210" y2="386"/></g>
+<g class="dr1"><ellipse cx="165" cy="174" rx="80" ry="56" fill="#FED766" stroke="#272727" stroke-width="3"/><ellipse cx="150" cy="150" rx="40" ry="22" fill="#fff" opacity=".35"/><ellipse cx="120" cy="194" rx="13" ry="6" fill="#e9b93a" stroke="#272727" stroke-width="1.5" transform="rotate(-20 120 194)"/><ellipse cx="205" cy="204" rx="11" ry="5" fill="#e9b93a" stroke="#272727" stroke-width="1.5" transform="rotate(25 205 204)"/><circle cx="172" cy="160" r="25" fill="#696773" stroke="#272727" stroke-width="2.5"/><circle cx="178" cy="155" r="8" fill="#272727"/></g>
+<g class="dr2">${spikes}<circle cx="315" cy="165" r="21" fill="#009FB7" stroke="#272727" stroke-width="3"/><circle cx="308" cy="158" r="6" fill="#fff" opacity=".45"/></g>
+<g class="dr3">${dc}</g>
+<g class="dr2">${bc}</g>
+<g class="dr1"><path d="${w}" fill="none" stroke="#272727" stroke-width="7" stroke-linecap="round"/><path d="${w}" fill="none" stroke="#009FB7" stroke-width="3.5" stroke-linecap="round"/></g>
+<text class="mtxt" x="165" y="254" text-anchor="middle">Célula</text>
+<text class="mtxt" x="315" y="220" text-anchor="middle">Vírus</text>
+<text class="mtxt" x="250" y="114" text-anchor="middle">Espiroqueta</text>
+<text class="mtxt" x="282" y="340" text-anchor="middle">Diplococos</text>
+<text class="mtxt" x="140" y="350" text-anchor="middle">Bacilos</text>
+</g></svg>`;
+}
+function triad(){
+const N=[[210,62,'Agente','#009FB7','#111'],[78,236,'Hospedeiro','#FED766','#111'],[342,236,'Ambiente','#696773','#fff']];
+return `<svg viewBox="0 0 420 300" role="img" aria-label="Tríade ecológica: agente, hospedeiro e ambiente em torno da doença">
+<path d="M210 62L78 236L342 236Z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 6"/>
+<circle cx="210" cy="178" r="34" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+<text class="ttx" x="210" y="183" text-anchor="middle" fill="var(--ink)">Doença</text>
+${N.map(([x,y,t,c,f])=>`<circle cx="${x}" cy="${y}" r="54" fill="${c}" stroke="var(--ink)" stroke-width="2.5"/><text class="ttx" x="${x}" y="${y+6}" text-anchor="middle" fill="${f}">${t}</text>`).join('')}
+</svg>`;
+}
+
+/* ---------- views ---------- */
+function home(){
+const qtot=QN;
+app.innerHTML=`
+<section class="hero band"><div class="wrap hgrid">
+<div><h1>Fundamentos Biológicos em Saúde Coletiva</h1>
+<p class="lead">Sínteses dos assuntos e listas de exercícios interativas de FBSC I e FBSC II, organizadas por área e por prova, feitas pela monitoria do Bacharelado em Saúde Coletiva.</p>
+<div class="row"><a class="btn p" href="#fbsc1">Ver os assuntos</a><a class="btn s" href="#listas">Fazer uma lista</a></div>
+<ul class="facts"><li><b>2</b>disciplinas</li><li><b>4</b>provas gerais</li><li><b>${qtot}</b>questões comentadas</li></ul></div>
+<div class="pic">${micro()}</div>
+</div></section>
+<section class="band"><div class="wrap two">
+<div><h2>Por que esta disciplina importa para a Saúde Coletiva</h2>
+<p>A Saúde Coletiva trabalha com populações, mas os agravos começam em processos biológicos: um agente que entra no organismo, uma defesa que falha, um ambiente que favorece a transmissão. FBSC dá a base para ler esses processos e transformá-los em ações de vigilância, prevenção e planejamento no SUS.</p>
+<ul class="why">
+<li><b>Entender o processo saúde-doença</b>Da célula ao coletivo: como agente, hospedeiro e ambiente se combinam para produzir adoecimento numa população.</li>
+<li><b>A via de transmissão define a ação</b>Fecal-oral pede saneamento; respiratória, vacinação; vetorial, controle de vetores; sexual e sanguínea, prevenção combinada e triagem.</li>
+<li><b>Base para a vigilância em saúde</b>Reconhecer agravos, interpretar indicadores como os coliformes na água e entender por que algumas doenças exigem notificação imediata.</li>
+<li><b>Linguagem comum com a equipe</b>Virulência, carga viral, infecção latente e hospedeiro definitivo aparecem em boletins, protocolos e reuniões de vigilância.</li>
+</ul></div>
+<figure class="triad">${triad()}<figcaption>A tríade ecológica atravessa toda a disciplina: cada assunto estuda um agente, a resposta do hospedeiro ou o ambiente que os aproxima.</figcaption></figure>
+</div></section>
+<section class="band sfb"><div class="wrap">
+<h2>As duas disciplinas</h2><p class="mut">Cada disciplina tem duas provas gerais. Os assuntos estão divididos por área e marcados com a prova em que caem.</p>
+<div class="dgrid">${Object.entries(DISC).map(([k,D])=>D.ativo?`<article class="dcard"><div class="dhead"><span class="dsig">${D.sig}</span><span class="chip bl">${D.per}</span></div><p>${D.txt}</p><div class="pgrid">${D.provas.map((p,i)=>`<div class="pbox"><b>${i+1}ª prova</b>${p}</div>`).join('')}</div><div class="row"><a class="btn p sm" href="#${k}">Abrir ${D.sig}</a></div></article>`:`<article class="dcard lockd" data-lock tabindex="0" aria-disabled="true"><div class="dhead"><span class="dsig">${D.sig} ${IC.lock}</span><span class="chip g">${D.per}</span></div><p>${D.txt}</p></article>`).join('')}</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Como estudar com o site</h2>
+<div class="steps">
+<div class="step">${IC.bases.replace('viewBox','width="40" height="40" viewBox')}<h3>Leia a síntese</h3><p class="mut">Cada assunto tem um resumo com agente, transmissão, quadro clínico, diagnóstico, tratamento e prevenção.</p></div>
+<div class="step"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="12" rx="5" fill="var(--okbg)" stroke="var(--ok)" stroke-width="2.5"/><rect x="3" y="22" width="34" height="12" rx="5" fill="var(--errbg)" stroke="var(--err)" stroke-width="2.5"/></svg><h3>Pratique no modo estudo</h3><p class="mut">A alternativa acende em verde ou vermelho na hora, e um botão mostra a justificativa.</p></div>
+<div class="step"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="28" rx="6" fill="var(--sf)" stroke="var(--ink)" stroke-width="2.5"/><path d="M10 20h20" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="5" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/></svg><h3>Teste-se às cegas</h3><p class="mut">Responda as 10 questões sem correção e veja o resultado só no final, como na prova.</p></div>
+</div></div></section>`;
+}
+
+function disc(id){
+const D=DISC[id];
+const head=`<section class="band sfb"><div class="wrap dtop">
+<div><p class="crumb"><a href="#inicio">Início</a> › ${D.sig}</p><h1>${D.nome}</h1><p class="lead">${D.txt}</p><span class="chip ${D.ativo?'bl':'g'}">${D.per}</span></div>
+<div class="pgrid">${D.provas.map((p,i)=>{const n=TOPICS.filter(t=>D.ativo&&t.p===i+1).length,l=LISTS.filter(x=>x.d===id&&x.p===i+1).length;return `<div class="pbox" style="background:var(--bg)"><b>${i+1}ª prova</b>${p}<br><span class="mut small">${D.ativo?`${n} assuntos · ${l} ${l===1?'lista':'listas'}`:'Aguardando conteúdo'}</span></div>`}).join('')}</div>
+</div></section>`;
+if(!D.ativo){app.innerHTML=head+`<section class="band"><div class="wrap"><div class="empty"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="var(--sf)" stroke="var(--ink)" stroke-width="3"/><circle cx="36" cy="36" r="24" fill="var(--bg)" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="30" cy="32" r="5" fill="var(--blue)"/><circle cx="43" cy="42" r="4" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/></svg><div><h2>${D.sig} está em construção</h2><p class="mut">Os conteúdos do 2º período ainda serão publicados pela monitoria.</p><a class="btn s sm" href="#fbsc1">Ir para FBSC I</a></div></div></div></section>`;return}
+const ts=TOPICS.filter(t=>(dv.area==='todas'||t.a===dv.area)&&(!dv.prova||t.p===dv.prova));
+const prat=id2=>{const out=[];LISTS.forEach(L=>{const ks=L.qs.map((q,k)=>q.t===id2?k:-1).filter(k=>k>=0);if(ks.length)out.push([L,ks])});return out};
+app.innerHTML=head+`<section class="band"><div class="wrap">
+<h2>Assuntos por área</h2>
+<div class="bar" role="tablist" aria-label="Áreas">${[['todas','Todas as áreas']].concat(AREAS).map(([k,n])=>`<button class="tab ${dv.area===k?'on':''}" role="tab" aria-selected="${dv.area===k}" data-act="area" data-k="${k}">${k==='todas'?'':IC[k]}${n}</button>`).join('')}</div>
+<div class="filt"><span class="mut">Prova:</span>${[[0,'Todas'],[1,'1ª prova'],[2,'2ª prova']].map(([k,n])=>`<button class="tab ${dv.prova===k?'on':''}" data-act="prova" data-k="${k}" aria-pressed="${dv.prova===k}">${n}</button>`).join('')}</div>
+<div class="tgrid">${ts.length?ts.map(t=>{const pr=prat(t.id),s=STL[t.st];return `<article class="tcard"><div class="thd"><span class="ic">${IC[t.a]}</span><div><h3>${t.t}</h3><span class="mut small">${AN[t.a]}</span></div></div><p>${t.d}</p><div class="row"><span class="chip y">${t.p}ª prova</span><span class="chip ${s[1]}">${s[0]}</span></div><div class="row"><a class="lk" href="#resumo-${t.id}">Ler síntese ${IC.arr.replace('<svg','<svg width="16" height="16"')}</a>${pr.map(([L,ks])=>`<a class="lk" href="#${L.id}" data-q="${ks[0]}">Lista ${L.n} · ${ks.length===1?'questão':'questões'} ${ks.map(k=>k+1).join(', ')}</a>`).join('')}</div></article>`}).join(''):`<p class="mut">Nenhum assunto desta área cai na prova escolhida.</p>`}</div>
+</div></section>
+<section class="band sfb"><div class="wrap"><h2>Listas de ${D.sig}</h2><div class="lgrid">${LISTS.filter(L=>L.d===id).map(lcard).join('')}</div></div></section>`;
+}
+
+function lcard(L){
+const tps=[...new Set(L.qs.map(q=>q.t))];
+const best=store.get('fbsc-best-'+L.id);
+return `<article class="lcard"><div class="dhead"><span class="lnum">Lista ${L.n}</span><span class="chip y">${L.p}ª prova · ${DISC[L.d].sig}</span></div><h3>${L.t}</h3><div class="row">${tps.map(t=>`<a class="chip" href="#resumo-${t}" style="text-decoration:none">${TOP[t].t}</a>`).join('')}</div><p class="mut small">${L.qs.length} questões de múltipla escolha${best?` · melhor resultado: ${best}/${L.qs.length}`:''}</p><div class="row" style="margin-top:auto"><a class="btn p sm" href="#${L.id}" data-mode="estudo">Modo estudo</a><a class="btn s sm" href="#${L.id}" data-mode="cegas">Às cegas</a></div></article>`;
+}
+
+function lists(){
+app.innerHTML=`<section class="band sfb"><div class="wrap"><p class="crumb"><a href="#inicio">Início</a> › Listas</p><h1>Listas de exercícios</h1><p class="lead">Dez questões por lista, cada uma ligada à síntese do assunto. Escolha como quer responder:</p>
+<div class="mgrid"><div class="mcard"><h3><span class="dot" style="background:var(--ok)"></span>Modo estudo</h3><p class="mut">Ao clicar, a alternativa acende em verde se estiver certa ou em vermelho se estiver errada. O botão de justificativa mostra a resposta correta e o porquê.</p></div><div class="mcard"><h3><span class="dot" style="background:var(--ink)"></span>Às cegas</h3><p class="mut">Você marca as respostas sem saber se acertou, pode mudar de ideia e só vê a nota e as justificativas ao finalizar. Bom para simular a prova.</p></div></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>FBSC I</h2><div class="lgrid">${LISTS.filter(L=>L.d==='fbsc1').map(lcard).join('')}</div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>FBSC II</h2><span class="lockrow" data-lock tabindex="0" aria-disabled="true">${IC.lock} Em construção</span></div></section>`;
+}
+
+function newState(L,mode){return {mode,i:0,ans:Array(L.qs.length).fill(null),rev:Array(L.qs.length).fill(false),done:false,ask:false,fresh:-1}}
+const score=(L,st)=>st.ans.reduce((s,a,k)=>s+(a===L.qs[k].a?1:0),0);
+
+function quiz(id){
+const L=LISTS.find(x=>x.id===id);if(!L){home();return}
+if(pend.mode){QS[id]=newState(L,pend.mode);pend.mode=null}
+let st=QS[id];
+if(!st){st=QS[id]=newState(L,null)}
+if(pend.q!=null){st.i=Math.min(Math.max(+pend.q,0),L.qs.length-1);pend.q=null}
+drawQuiz(L,st);
+}
+function drawQuiz(L,st,focusSel){
+const n=L.qs.length;
+const crumb=`<p class="crumb"><a href="#inicio">Início</a> › <a href="#listas">Listas</a> › Lista ${L.n}</p>`;
+if(!st.mode){
+app.innerHTML=`<section class="band"><div class="wrap">${crumb}<h1>Lista ${L.n}: ${L.t}</h1><p class="lead">${n} questões · ${DISC[L.d].sig} · ${L.p}ª prova. Como você quer fazer esta lista?</p>
+<div class="pick">
+<button class="pickb" data-act="start" data-k="estudo"><h3>Modo estudo</h3><span class="mut">Correção na hora: verde para certa, vermelho para errada, com justificativa.</span><span class="demo"><span class="o"></span><span class="e"></span><span></span></span></button>
+<button class="pickb" data-act="start" data-k="cegas"><h3>Às cegas</h3><span class="mut">Sem correção até o fim. Você pode trocar respostas e vê o resultado ao finalizar.</span><span class="demo"><span class="s"></span><span></span><span></span></span></button>
+</div></div></section>`;return}
+const Q=L.qs[st.i],tp=TOP[Q.t],a=st.ans[st.i];
+const showRes=st.mode==='estudo'?a!==null:st.done;
+const answered=st.ans.filter(x=>x!==null).length;
+const sc=score(L,st);
+const nbc=k=>{const x=st.ans[k];let c='';if(st.mode==='estudo'){if(x!==null)c=x===L.qs[k].a?'ok':'err'}else if(st.done){c=x===null?'blank':x===L.qs[k].a?'ok':'err'}else if(x!==null)c='sel';return c+(k===st.i?' cur':'')};
+const nbl=k=>{const c=nbc(k);return `Questão ${k+1}`+(c.includes('ok')?', certa':c.includes('err')?', errada':c.includes('sel')?', respondida':c.includes('blank')?', sem resposta':'')};
+const optc=k=>{if(!showRes)return a===k?'sel':'';if(a===k)return k===Q.a?'ok':'err';if(k===Q.a&&(st.rev[st.i]||a===null))return 'right';return ''};
+const lock=st.mode==='estudo'?a!==null:st.done;
+const verdict=showRes?(a===null?`<span class="verd err">${IC.err}Sem resposta</span>`:a===Q.a?`<span class="verd ok">${IC.ok}Resposta certa</span>`:`<span class="verd err">${IC.err}Resposta errada</span>`):'';
+const just=showRes&&(st.rev[st.i]||a===null)?`<div class="just" id="just"><b>Correta: ${LET[Q.a]}.</b> ${Q.o[Q.a]}<br><br>${Q.j}</div>`:'';
+const allDone=st.mode==='estudo'&&answered===n;
+const res=(st.mode==='cegas'&&st.done)||allDone?`<div class="res"><div class="big">${sc}/${n}</div><div><h2 style="margin-bottom:6px">${sc>=9?'Excelente!':sc>=7?'Muito bom.':sc>=5?'No caminho.':'Vale revisar as sínteses.'}</h2><p style="margin-bottom:12px">${st.mode==='cegas'?'As questões agora mostram verde e vermelho. Use o botão de justificativa em cada uma.':'Você respondeu todas as questões desta lista.'}</p><div class="row"><button class="btn p sm" data-act="reset">Refazer a lista</button><button class="btn s sm" data-act="mode">Trocar de modo</button></div></div></div>`:'';
+const side=`<aside class="side"><div class="panel"><p class="crumb" style="margin:0 0 4px">${crumb.replace(/<\/?p[^>]*>/g,'')}</p><h3>Lista ${L.n}</h3><p class="mut small" style="margin-bottom:8px">${L.t}</p><div class="row"><span class="chip ${st.mode==='estudo'?'bl':''}">${st.mode==='estudo'?'Modo estudo':'Às cegas'}</span><button class="lk" style="background:none;border:0;cursor:pointer;padding:0" data-act="mode">Trocar modo</button></div></div>
+<div class="panel"><div class="navg" role="group" aria-label="Questões">${L.qs.map((q,k)=>`<button class="nb ${nbc(k)}" data-act="go" data-k="${k}" aria-label="${nbl(k)}" ${k===st.i?'aria-current="true"':''}>${k+1}</button>`).join('')}</div>
+<div class="prog"><i style="width:${answered/n*100}%"></i></div><p class="small mut" style="margin:0">${answered} de ${n} respondidas${st.mode==='estudo'&&answered?` · ${sc} ${sc===1?'acerto':'acertos'}`:''}</p>
+<div class="legend">${st.mode==='estudo'||st.done?'<span><i class="dot" style="background:var(--ok)"></i>Certa</span><span><i class="dot" style="background:var(--err)"></i>Errada</span>':'<span><i class="dot" style="background:var(--selbg);border:1.5px solid var(--blue)"></i>Respondida</span><span><i class="dot" style="background:var(--sf);border:1.5px solid var(--line)"></i>Em branco</span>'}</div>
+${st.mode==='cegas'&&!st.done?`<button class="btn p" style="width:100%;margin-top:14px" data-act="fin">Finalizar e corrigir</button>`:''}
+${st.ask?`<div class="warn"><p style="margin-bottom:10px">Faltam ${n-answered} ${n-answered===1?'questão':'questões'} sem resposta. Finalizar mesmo assim?</p><div class="row"><button class="btn p sm" data-act="finy">Finalizar</button><button class="btn s sm" data-act="finn">Continuar respondendo</button></div></div>`:''}
+</div></aside>`;
+app.innerHTML=`<section class="band"><div class="wrap qwrap">${side}
+<div>${res}<article class="qcard" aria-live="polite">
+<div class="qtop"><a class="tlink" href="#resumo-${Q.t}" title="Abrir a síntese do assunto">${tp.t} › ${Q.s} ${IC.arr}</a><span class="qn">Questão ${st.i+1} de ${n}</span></div>
+<p class="qtext">${Q.q}</p>
+<div class="opts">${Q.o.map((o,k)=>`<button class="opt ${optc(k)} ${st.fresh===st.i&&a===k?'glow':''}" id="op${k}" data-act="pick" data-k="${k}" ${lock?'disabled':''} aria-pressed="${a===k}"><span class="lt">${LET[k]}</span><span>${o}</span><span class="mk">${showRes&&a===k?(k===Q.a?IC.ok:IC.err):''}</span></button>`).join('')}</div>
+${showRes?`<div class="fb">${verdict}${a!==null?`<button class="btn ${a===Q.a?'s':'b'} sm" data-act="rev" aria-expanded="${st.rev[st.i]}" aria-controls="just">${st.rev[st.i]?'Ocultar justificativa':a===Q.a?'Ver justificativa':'Ver a correta e a justificativa'}</button>`:''}</div>${just}`:(st.mode==='cegas'&&a!==null?`<p class="small mut" style="margin:14px 0 0">Resposta marcada. Você pode trocar até finalizar.</p>`:'')}
+<div class="qnav"><button class="btn s sm" data-act="prev" ${st.i===0?'disabled':''}>Anterior</button><button class="btn ${st.i===n-1?'s':'p'} sm" data-act="next" ${st.i===n-1?'disabled':''}>Próxima</button></div>
+</article></div></div></section>`;
+st.fresh=-1;
+if(focusSel!=null){const b=document.getElementById(focusSel);if(b&&!b.disabled)b.focus();else{const r=app.querySelector('[data-act="rev"]');if(r)r.focus()}}
+}
+
+function resumo(id){
+const t=TOP[id];if(!t){disc('fbsc1');return}
+const R=RES[id],s=STL[t.st];
+const qs=[];LISTS.forEach(L=>L.qs.forEach((q,k)=>{if(q.t===id)qs.push([L,k,q])}));
+const po=PO[id]||[];
+const body=R?`<p class="intro">${R.i}</p>`+R.s.map(([h,b],k)=>`<section id="sec${k}"><h2>${h}</h2>${b}</section>`).join(''):`<div class="wip"><h2>Síntese em preparação</h2><p>Este assunto faz parte do conteúdo programático: <b>${t.d}</b></p><p class="mut">A monitoria vai publicar aqui o resumo com agente, transmissão, quadro clínico, diagnóstico, tratamento e prevenção assim que o material for organizado.</p></div>`;
+const aside=`<aside class="aside">
+${R&&R.s.length>3?`<div class="panel"><h3>Nesta síntese</h3><ul class="qlinks">${R.s.map(([h],k)=>`<li><a href="#resumo-${id}" data-toc="${k}">${h}</a></li>`).join('')}</ul></div>`:''}
+<div class="panel"><h3>Pratique este assunto</h3>${qs.length?`<ul class="qlinks">${qs.map(([L,k,q])=>`<li><a href="#${L.id}" data-q="${k}"><b>Lista ${L.n} · questão ${k+1}</b>${q.s}</a></li>`).join('')}</ul>`:`<p class="mut small" style="margin:0">Ainda não há questões ligadas a este assunto.</p>`}</div>
+${po.length?`<div class="panel"><h3>Perguntas orientadoras</h3><ol class="po">${po.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}
+<div class="panel"><h3>Outros assuntos da área</h3><ul class="qlinks">${TOPICS.filter(x=>x.a===t.a&&x.id!==id).map(x=>`<li><a href="#resumo-${x.id}">${x.t}</a></li>`).join('')||'<li class="mut small">Nenhum outro nesta área.</li>'}</ul></div>
+</aside>`;
+app.innerHTML=`<section class="band sfb"><div class="wrap"><p class="crumb"><a href="#inicio">Início</a> › <a href="#fbsc1">FBSC I</a> › ${AN[t.a]}</p><h1>${t.t}</h1><div class="row"><span class="chip y">${t.p}ª prova</span><span class="chip ${s[1]}">${s[0]}</span><span class="chip">${AN[t.a]}</span></div></div></section>
+<section class="band"><div class="wrap rgrid"><div class="rbody">${body}</div>${aside}</div></section>`;
+}
+
+/* ---------- roteamento e eventos ---------- */
+function route(){
+const h=(location.hash||'#inicio').slice(1);
+let n='inicio';
+if(h==='fbsc1'||h==='fbsc2'){disc(h);n=h}
+else if(h==='listas'){lists();n='listas'}
+else if(/^lista-\d+$/.test(h)){quiz(h);n='listas'}
+else if(h.indexOf('resumo-')===0){resumo(h.slice(7));n='fbsc1'}
+else home();
+document.querySelectorAll('.nav a').forEach(x=>x.classList.toggle('on',x.dataset.n===n));
+window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+const lkd=e.target.closest('[data-lock]');if(lkd){bubble(lkd);return}
+const tc=e.target.closest('[data-toc]');if(tc){e.preventDefault();const sec=document.getElementById('sec'+tc.dataset.toc);if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});return}
+const lk=e.target.closest('a[href^="#lista-"]');
+if(lk){if(lk.dataset.mode)pend.mode=lk.dataset.mode;if(lk.dataset.q!=null)pend.q=lk.dataset.q;if(lk.getAttribute('href')===location.hash){e.preventDefault();route()}return}
+const b=e.target.closest('[data-act]');if(!b)return;
+const act=b.dataset.act,k=b.dataset.k;
+if(act==='area'){dv.area=k;disc(location.hash.slice(1));return}
+if(act==='prova'){dv.prova=+k;disc(location.hash.slice(1));return}
+const id=location.hash.slice(1),L=LISTS.find(x=>x.id===id);if(!L)return;
+let st=QS[id];
+if(act==='start'){const i0=st?st.i:0;QS[id]=newState(L,k);QS[id].i=i0;drawQuiz(L,QS[id]);return}
+if(!st)return;
+const n=L.qs.length;
+if(act==='go'){st.i=+k;st.ask=false;drawQuiz(L,st);return}
+if(act==='prev'&&st.i>0){st.i--;drawQuiz(L,st,'op0');return}
+if(act==='next'&&st.i<n-1){st.i++;drawQuiz(L,st,'op0');return}
+if(act==='pick'){
+if(st.mode==='estudo'&&st.ans[st.i]!==null)return;if(st.done)return;
+st.ans[st.i]=+k;st.fresh=st.i;
+if(st.mode==='estudo'&&st.ans.every(x=>x!==null))saveBest(L,st);
+drawQuiz(L,st,'op'+k);return}
+if(act==='rev'){st.rev[st.i]=!st.rev[st.i];drawQuiz(L,st);const j=document.getElementById('just');if(j)j.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+if(act==='fin'){if(st.ans.some(x=>x===null)){st.ask=true;drawQuiz(L,st);return}finish(L,st);return}
+if(act==='finy'){finish(L,st);return}
+if(act==='finn'){st.ask=false;const f=st.ans.findIndex(x=>x===null);if(f>=0)st.i=f;drawQuiz(L,st,'op0');return}
+if(act==='reset'){QS[id]=newState(L,st.mode);drawQuiz(L,QS[id]);window.scrollTo(0,0);return}
+if(act==='mode'){QS[id]=newState(L,null);drawQuiz(L,QS[id]);window.scrollTo(0,0);return}
+});
+const bub=document.getElementById('bub');let bt=0;
+function bubble(el){bub.textContent='Em construção';bub.classList.add('on');const r=el.getBoundingClientRect(),w=bub.offsetWidth;bub.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bub.style.top=(r.bottom+8)+'px';clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('on'),2200)}
+window.addEventListener('scroll',()=>bub.classList.remove('on'),{passive:true});
+function finish(L,st){st.done=true;st.ask=false;st.i=0;saveBest(L,st);drawQuiz(L,st);window.scrollTo(0,0)}
+function saveBest(L,st){const s=score(L,st),p=+(store.get('fbsc-best-'+L.id)||-1);if(s>p)store.set('fbsc-best-'+L.id,String(s))}
+document.addEventListener('keydown',e=>{
+if(e.altKey||e.ctrlKey||e.metaKey)return;
+if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.hasAttribute('data-lock')){e.preventDefault();bubble(document.activeElement);return}
+const id=location.hash.slice(1),L=LISTS.find(x=>x.id===id),st=QS[id];if(!L||!st||!st.mode)return;
+const tag=(document.activeElement&&document.activeElement.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA')return;
+if(e.key==='ArrowRight'&&st.i<L.qs.length-1){st.i++;drawQuiz(L,st,'op0');e.preventDefault()}
+else if(e.key==='ArrowLeft'&&st.i>0){st.i--;drawQuiz(L,st,'op0');e.preventDefault()}
+else{const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0){const btn=document.getElementById('op'+k);if(btn&&!btn.disabled)btn.click()}}
+});
+window.addEventListener('hashchange',route);
+function start(d){QS=(d&&d.qs)||{};paintTg();route()}
+if(H&&H.snapshot)H.snapshot(()=>({qs:QS}));
+if(H&&H.ready)H.ready(start);else start((H&&H.data)||{});
+}
+</script>
+</body>
+</html>
